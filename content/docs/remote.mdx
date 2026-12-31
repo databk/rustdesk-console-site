@@ -1,0 +1,14 @@
+---
+title: Enable browser access
+---
+
+Confirm that the target is online and obtain the server public key. An administrator must enable the gateway and grant a role.
+
+## Steps
+
+1. Open Settings → Web Client. Enter WebSocket addresses reachable by the backend. On the bundled network, use `ws://hbbs:21118` and `ws://hbbr:21119`.
+2. Enter the public key from `id_ed25519.pub`, check the frontend URL, save and run connectivity checks.
+3. Grant `web_client.connect` for the device group. File transfers also require `web_client.file_transfer` in the same role.
+4. Start an authorized session from Devices. If it fails, verify WebSocket upgrade forwarding at `/api/web-client/socket`.
+
+![Enable browser access](/images/Web-Client-Settings.png)

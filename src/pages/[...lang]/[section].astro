@@ -1,0 +1,203 @@
+---
+import Site from '@/layouts/Site.astro';
+import Releases from '@/components/Releases.astro';
+import Wizard from '@/components/Wizard';
+import releases from '@/data/releases.json';
+import { ArrowUpRight, MessagesSquare, CodeXml, Bug, BookOpen } from 'lucide-react';
+export const prerender = true;
+export function getStaticPaths() {
+  return ['zh', 'en'].flatMap((lang) =>
+    ['features', 'download', 'changelog', 'deploy', 'community'].map((section) => ({
+      params: { lang, section },
+    })),
+  );
+}
+const { lang, section } = Astro.params as { lang: string; section: string };
+const zh = lang === 'zh',
+  t = (cn: string, en: string) => (zh ? cn : en);
+const docs = '/' + lang + '/docs/';
+const repo = 'https://github.com/databk/rustdesk-console';
+const pages: Record<string, string[]> = {
+  features: [
+    t('管理你的 RustDesk 环境', 'Manage your RustDesk environment'),
+    t(
+      '从设备分组到浏览器远控，让每位成员只访问工作所需的资源。',
+      'Group devices, delegate permissions and connect from a browser.',
+    ),
+  ],
+  download: [
+    t('下载中心', 'Downloads'),
+    t(
+      '选择适合运行主机的安装包，或使用 Docker Compose 部署控制台。',
+      'Choose a package for the host system or deploy with Docker Compose.',
+    ),
+  ],
+  changelog: [
+    t('更新日志', 'Changelog'),
+    t(
+      '按发布时间查看 Console 和 Web UI 的稳定版本。以下摘录保留原文。',
+      'Stable Console and Web UI releases, with excerpts from the original release notes.',
+    ),
+  ],
+  deploy: [
+    t('部署向导', 'Deployment wizard'),
+    t(
+      '选择环境并生成配置。密钥只在当前浏览器内生成，请妥善保存下载的文件。',
+      'Choose your environment. Secrets are generated locally in your browser. Keep downloaded files private.',
+    ),
+  ],
+  community: [
+    t('参与开源社区', 'Join the community'),
+    t(
+      '分享使用经验、提交问题，或参与产品和文档的开发。',
+      'Share your experience, report issues or contribute code and documentation.',
+    ),
+  ],
+};
+const [title, description] = pages[section];
+const community = [
+  [
+    MessagesSquare,
+    'Discord',
+    t('交流部署和使用经验', 'Discuss deployments and workflows'),
+    'https://discord.gg/vrQSJfqpwD',
+  ],
+  [
+    Bug,
+    t('报告问题', 'Report a problem'),
+    t(
+      '提供版本和复现步骤，先移除密码和令牌。',
+      'Include versions and steps to reproduce. Remove passwords and tokens.',
+    ),
+    repo + '/issues',
+  ],
+  [CodeXml, 'Console', t('控制台后端与部署工具', 'Backend and deployment tools'), repo],
+  [CodeXml, 'Web UI', t('参与管理界面开发', 'Contribute to the web interface'), repo + '-web'],
+  [
+    BookOpen,
+    t('完善文档', 'Improve the docs'),
+    t('修订教程或补充翻译', 'Edit guides and translations'),
+    repo + '-site',
+  ],
+  [
+    CodeXml,
+    'RustDesk Server',
+    t('查看配套服务端项目', 'Explore the companion server'),
+    'https://github.com/databk/rustdesk-server',
+  ],
+] as const;
+const features = [
+  [
+    'Devices',
+    t('按部门管理设备', 'Organize devices by department'),
+    t(
+      '按设备组授权，查看在线状态并批量调整设备。克隆隔离有助于识别从同一系统镜像创建的 Windows 终端。',
+      'Scope access by device group, inspect online status and apply bulk changes. Clone isolation helps distinguish Windows PCs created from a shared image.',
+    ),
+    'devices',
+  ],
+  [
+    'Roles',
+    t('把权限分配给合适的人', 'Delegate the right permissions'),
+    t(
+      '用户组组织人员，设备组划分资源。角色决定能查看或操作哪些设备。可结合 OIDC、LDAP 或多因素认证管理登录。',
+      'User groups organize people. Device groups define resources. Roles determine access. Sign-in options include OIDC, LDAP and multi-factor authentication.',
+    ),
+    'roles',
+  ],
+  [
+    'Web-Client-Session',
+    t('在浏览器中连接', 'Connect from a browser'),
+    t(
+      '分别授权桌面、文件和摄像头。符合条件的桌面会话可启用 WebRTC，文件和摄像头仍使用中继。',
+      'Grant separate access for desktops, files and cameras. Eligible desktop sessions can use WebRTC. Files and cameras use the relay.',
+    ),
+    'remote',
+  ],
+  [
+    'Server-Management',
+    t('集中查看服务状态', 'Monitor server health'),
+    t(
+      '配套服务端的 /v1 接口提供节点、会话和日志管理。标准开源服务端可以沿用，缺少此管理接口。',
+      'The companion server provides a /v1 API for nodes, sessions and logs. The standard open-source server works without those management features.',
+    ),
+    'servers',
+  ],
+  [
+    'Address-Book',
+    t('共享地址簿与策略', 'Share contacts and policies'),
+    t(
+      '向用户或用户组分发地址簿，按设备、用户或组下发策略。离线设备在下次心跳时接收变更。',
+      'Share contacts with users or groups. Assign policies to devices, users or groups. Offline devices receive changes on the next heartbeat.',
+    ),
+    'contacts',
+  ],
+  [
+    'Custom-Clients',
+    t('定制客户端并审查操作', 'Build clients and review activity'),
+    t(
+      '通过 GitHub Actions 生成带有团队名称和预设配置的客户端。在控制台按设备检查连接与文件传输记录。',
+      'Build branded clients with preset settings through GitHub Actions. Review connections and file transfer logs by device in Console.',
+    ),
+    'audit',
+  ],
+];
+---
+
+<Site {lang} {title} {description} {section}>
+  <main class="page">
+    <div class="intro">
+      <span>RustDesk Console / {section}</span>
+      <h1>{title}</h1>
+      <p>{description}</p>
+    </div>
+    {section === 'community' && (
+      <div class="cards">
+        {community.map(([Icon, label, copy, url]) => (
+          <a class="panel" href={url}>
+            <Icon />
+            <h2>
+              {label}
+              <ArrowUpRight size={18} />
+            </h2>
+            <p>{copy}</p>
+          </a>
+        ))}
+      </div>
+    )}
+    {section === 'features' &&
+      features.map(([file, label, copy, slug]) => (
+        <section class="showcase">
+          <div>
+            <h2>{label}</h2>
+            <p>{copy}</p>
+            <a class="textlink" href={docs + slug + '/'}>
+              {t('阅读指南', 'Read guide')} →
+            </a>
+          </div>
+          <img
+            loading="lazy"
+            width="2520"
+            height="1418"
+            src={
+              '/images/' +
+              (file === 'Address-Book' && !zh ? 'Personal Adress Book' : file) +
+              (zh ? '-zh' : '') +
+              '.png'
+            }
+            alt={label}
+          />
+        </section>
+      ))}
+    {(section === 'download' || section === 'changelog') && (
+      <Releases {lang} log={section === 'changelog'} />
+    )}
+    {section === 'deploy' && (
+      <Wizard
+        client:load
+        {lang}
+        pair={releases.pair ? [releases.backend.tag, releases.web.tag] : null}
+      />
+    )}
+  </main>
+</Site>

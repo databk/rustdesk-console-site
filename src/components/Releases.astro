@@ -1,0 +1,127 @@
+---
+import releases from '@/data/releases.json';
+import { Download, ArrowRight } from 'lucide-react';
+const { lang, log } = Astro.props;
+const t = (cn: string, en: string) => (lang === 'zh' ? cn : en);
+const list = [releases.backend, releases.web];
+const label = (component: string) => (component === 'web' ? 'Web UI' : 'Console');
+const history = list
+  .flatMap((r) =>
+    r.history.map((h) => ({
+      ...h,
+      component: r.component,
+      url: 'https://github.com/' + r.repo + '/releases/tag/' + h.tag,
+    })),
+  )
+  .sort((a, b) => b.date.localeCompare(a.date));
+function platform(name: string) {
+  if (/linux/.test(name)) return 'Linux';
+  if (/win-|windows/.test(name)) return 'Windows';
+  if (/darwin|macos/.test(name)) return 'macOS';
+  return t('其他', 'Other');
+}
+---
+
+{!log && (
+  <div class="panel pair">
+    <div>
+      <span>
+        {releases.pair
+          ? t('版本清单兼容', 'Compatible manifests')
+          : t('未确认兼容性', 'Compatibility unverified')}
+      </span>
+      <h2>
+        Console {releases.backend.tag} + Web UI {releases.web.tag}
+      </h2>
+    </div>
+    <a class="cta" href={'/' + lang + '/deploy/'}>
+      Docker Compose <ArrowRight size={18} />
+    </a>
+  </div>
+)}
+<div class="filter">
+  {['all', 'backend', 'web'].map((key) => (
+    <button data-filter={key} aria-pressed={key === 'all'}>
+      {key === 'all' ? t('全部', 'All') : label(key)}
+    </button>
+  ))}
+</div>
+{log
+  ? history.map((h) => (
+      <section class="panel release" data-component={h.component}>
+        <time>{h.date}</time>
+        <h2>
+          <a href={h.url}>
+            {label(h.component)} {h.tag} ↗
+          </a>
+        </h2>
+        <ul>
+          {h.notes.map((line) => (
+            <li>{line}</li>
+          ))}
+        </ul>
+        <a href={h.url} class="textlink">
+          {t('完整说明与安装包', 'Full notes and assets')} →
+        </a>
+      </section>
+    ))
+  : list.map((r) => (
+      <section class="panel release" data-component={r.component}>
+        <h2>
+          {label(r.component)} {r.tag}
+        </h2>
+        <p>
+          {r.history[0].date} ·{' '}
+          <a class="textlink" href={'https://github.com/' + r.repo + '/releases'}>
+            {t('历史版本', 'Previous releases')} ↗
+          </a>
+        </p>
+        {Array.from(new Set(r.assets.map((a) => platform(a.name)))).map((os) => (
+          <details open>
+            <summary>{os}</summary>
+            {r.assets
+              .filter((a) => platform(a.name) === os)
+              .map((a) => (
+                <div class="asset">
+                  <div>
+                    <a
+                      href={
+                        'https://github.com/' +
+                        r.repo +
+                        '/releases/download/' +
+                        r.tag +
+                        '/' +
+                        a.name
+                      }
+                    >
+                      <Download size={17} />
+                      {a.name}
+                    </a>
+                    {a.sha256 && <code>SHA-256 · {a.sha256}</code>}
+                  </div>
+                  <small>{(a.bytes / 1048576).toFixed(1)} MiB</small>
+                </div>
+              ))}
+          </details>
+        ))}
+      </section>
+    ))}
+<script>
+  document.addEventListener('astro:page-load', () => {
+    const filters = document.querySelectorAll<HTMLButtonElement>('[data-filter]');
+    filters.forEach(
+      (button) =>
+        (button.onclick = () => {
+          filters.forEach((b) => b.setAttribute('aria-pressed', String(button === b)));
+          document
+            .querySelectorAll<HTMLElement>('[data-component]')
+            .forEach(
+              (row) =>
+                (row.hidden =
+                  button.dataset.filter !== 'all' &&
+                  button.dataset.filter !== row.dataset.component),
+            );
+        }),
+    );
+  });
+</script>

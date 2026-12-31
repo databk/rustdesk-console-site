@@ -1,0 +1,14 @@
+---
+title: Connect the companion server
+---
+
+Server management requires the companion /v1 API. Skip this step when using the standard open-source hbbs and hbbr.
+
+## Steps
+
+1. Choose a new installation in the wizard and enter a relay hostname reachable from clients.
+2. After deployment, open Settings → Server Management. For the shared Compose network use `http://hbbs:21120`.
+3. Enter the value of `SERVER_MANAGEMENT_TOKEN` from your local .env. Keep the token out of support tickets.
+4. Save and inspect the relay list. If empty, check the hbbr control address and management token.
+
+![Connect the companion server](/images/Server-Management.png)

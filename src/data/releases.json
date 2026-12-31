@@ -1,0 +1,252 @@
+{
+  "backend": {
+    "component": "backend",
+    "repo": "databk/rustdesk-console",
+    "version": "1.15.0",
+    "tag": "1.15.0",
+    "peer": ">=1.10.0 <2.0.0",
+    "protocol": [1, 1, 1],
+    "assets": [
+      {
+        "name": "rustdesk-console-linux-arm64-musl.tar.gz",
+        "bytes": 64183819,
+        "sha256": "05e13fa7e9cc2bfde46eb44297f5bc707ce473092d6c5f57e414b164f989c4ed"
+      },
+      {
+        "name": "rustdesk-console-linux-arm64.tar.gz",
+        "bytes": 69619805,
+        "sha256": "bb42955882e381ae250ab48b4590b9a9aafce82c641b0fdfcb8a18e5619f0cda"
+      },
+      {
+        "name": "rustdesk-console-linux-x64-musl.tar.gz",
+        "bytes": 64765218,
+        "sha256": "41fe35298bec8deb0b3ef939345aff58ef71b965c8aeabc55fb35afe372345ee"
+      },
+      {
+        "name": "rustdesk-console-linux-x64.tar.gz",
+        "bytes": 70180334,
+        "sha256": "89f1f325203e04e46f595c47f50a30e7e6103e8d8f59d6d149b70d758d15bf62"
+      },
+      {
+        "name": "rustdesk-console-macos-arm64.tar.gz",
+        "bytes": 55800760,
+        "sha256": "04ef85e98ad7bdac851c361f4360d8ba46bda1577fd1df63da83561cda8e6696"
+      },
+      {
+        "name": "rustdesk-console-macos-x64.tar.gz",
+        "bytes": 58121719,
+        "sha256": "c48cf87a225a70941e516494c6cf60bf3d2926ec20541e769fadb5a962d6b469"
+      },
+      {
+        "name": "rustdesk-console-win-x64.zip",
+        "bytes": 54208812,
+        "sha256": "a8ac45a81c9fcec4d90fb105b738118b87d928c02502f380cad0db6a4a687e3d"
+      }
+    ],
+    "history": [
+      {
+        "tag": "1.15.0",
+        "date": "2026-12-20",
+        "notes": [
+          "auth: enforce TFA setup flow and prevent self-lockout",
+          "ci: update PKG_VERSION in luci-app Makefile for nightly builds",
+          "devices: stop sysinfo retry storms for deleted devices",
+          "openwrt: reset luci-app PKG_RELEASE to 1",
+          "ci: add OpenWrt APK build to nightly workflow"
+        ]
+      },
+      {
+        "tag": "1.14.0",
+        "date": "2026-12-09",
+        "notes": [
+          "auth: unify 2FA methods with a user-defined order",
+          "web-client: add device filtering, os_family, last_online sort, and peers.id index",
+          "web-client: add web_client.view_camera RBAC permission and VIEW_CAMERA binding",
+          "web-client: add WebRTC P2P signaling, ICE config, and revocation sync",
+          "web-client: simplify gateway settings and add connectivity probe"
+        ]
+      },
+      {
+        "tag": "1.13.0",
+        "date": "2026-12-02",
+        "notes": [
+          "ci: harden Docker sqlite3 installation and raise migration test timeout",
+          "sea: pass --macho-segment-name NODE_SEA to postject on macOS",
+          "updater: native SQLite backups, MySQL/recovery hardening, and release manifest fixes",
+          "updater: add Docker Engine HTTP client, registry verifier, and container config preservation",
+          "updater: default socketless 2-container layout with opt-in Docker Engine updater profile"
+        ]
+      },
+      {
+        "tag": "1.12.1",
+        "date": "2026-11-30",
+        "notes": [
+          "ci: add docker job to finalize dependencies",
+          "ci: expose clean_changelog output from changelog job",
+          "devices: store canonical UUIDs instead of base64",
+          "sea: preserve Linux ELF dynamic tables and verify injected executables",
+          "updater: verify live Compose services instead of config hash"
+        ]
+      },
+      {
+        "tag": "1.12.0",
+        "date": "2026-11-22",
+        "notes": [
+          "add --provenance=false to imagetools create for ACR",
+          "database: run SQLite transactions and writes one at a time",
+          "db: validate every MySQL repair statement as additive",
+          "disable provenance for ACR compatibility",
+          "replace imagetools with second build for ACR push"
+        ]
+      },
+      {
+        "tag": "1.11.0",
+        "date": "2026-11-08",
+        "notes": [
+          "compose: persist native server data and connect the relay control channel",
+          "devices: add opt-in isolation for cloned client UUIDs",
+          "oidc: accept apiDomain sent by recent RustDesk clients",
+          "server-management: show a relay that reuses the primary node id",
+          "audit: record canonical actions for console audit"
+        ]
+      }
+    ]
+  },
+  "web": {
+    "component": "web",
+    "repo": "databk/rustdesk-console-web",
+    "version": "1.10.0",
+    "tag": "1.10.0",
+    "peer": ">=1.15.0 <2.0.0",
+    "protocol": [1, 1, 1],
+    "assets": [
+      {
+        "name": "rustdesk-console-web-1.10.0.tar.gz",
+        "bytes": 3090008,
+        "sha256": "6c504fab4aec880c086e8407271a49c19063e001c694502e41d062612709f06f"
+      },
+      {
+        "name": "rustdesk-console-web-aarch64-apple-darwin",
+        "bytes": 15809872,
+        "sha256": "3f7deed375d36a50019ab8901b5768589f0d7d5bbcabc251123329e481f8df86"
+      },
+      {
+        "name": "rustdesk-console-web-aarch64-unknown-linux-gnu",
+        "bytes": 16136544,
+        "sha256": "86f6e7ad48e52f48b3f48ea2965cc325f1fdefc4bd3ab9e76fba548663897a77"
+      },
+      {
+        "name": "rustdesk-console-web-aarch64-unknown-linux-musl",
+        "bytes": 15726192,
+        "sha256": "f844a8272dcc5991d60562e0d88db06439273764fca9bfbacb6cb8c12dbd8705"
+      },
+      {
+        "name": "rustdesk-console-web-linux-arm64-musl.tar.gz",
+        "bytes": 5225172,
+        "sha256": "aab0b0702604598b00eb6297e1d43dc5167e2d9c26877139dde7adda12fc86b5"
+      },
+      {
+        "name": "rustdesk-console-web-linux-arm64.tar.gz",
+        "bytes": 5228102,
+        "sha256": "6f2aae6f7508a69f718c69f34a88eda24d77cf79a626acdf3078f3dcdff61037"
+      },
+      {
+        "name": "rustdesk-console-web-linux-x64-musl.tar.gz",
+        "bytes": 5431351,
+        "sha256": "08345ef48b4f4e10623d56ad43fb7437c39895b6217ef71bfce0794898fc7ff1"
+      },
+      {
+        "name": "rustdesk-console-web-linux-x64.tar.gz",
+        "bytes": 5338401,
+        "sha256": "0acbf654c79a0553deb7add4777bad9f7a466a104041c3a81d9da17971e28197"
+      },
+      {
+        "name": "rustdesk-console-web-x86_64-apple-darwin",
+        "bytes": 15858760,
+        "sha256": "4c530c7b85c23f6baed49d05edc71792493c175264a7e76b60a5a15edaada6d3"
+      },
+      {
+        "name": "rustdesk-console-web-x86_64-pc-windows-msvc.exe",
+        "bytes": 16691200,
+        "sha256": "b2dc7b743af016383a608bf03c64e9bf3b603cc256df10d01e09299043655e89"
+      },
+      {
+        "name": "rustdesk-console-web-x86_64-unknown-linux-gnu",
+        "bytes": 16460288,
+        "sha256": "e3a70448583c28cbbfd3a8baa8175b8413338b7e9bb5ef2650d70790fc41ab1f"
+      },
+      {
+        "name": "rustdesk-console-web-x86_64-unknown-linux-musl",
+        "bytes": 16582808,
+        "sha256": "ea39c93a5d70014d34a3483499fff5d3ffaff989c141e04e7258308c17c7beac"
+      }
+    ],
+    "history": [
+      {
+        "tag": "1.10.0",
+        "date": "2026-12-20",
+        "notes": [
+          "hide debug OpenAPI and SettingDrawer in production",
+          "custom-client: add Configuration Name input field",
+          "devices: add deleted-device list and restore UI",
+          "login: add enforce_tfa_setup step for forced 2FA configuration",
+          "setup: add first-run administrator setup page"
+        ]
+      },
+      {
+        "tag": "1.9.0",
+        "date": "2026-12-09",
+        "notes": [
+          "i18n: fix misaligned tooltips and unify site-wide locale copy",
+          "login: let users choose and order 2FA methods",
+          "servers: add server config export with QR code",
+          "web-client: add core remote session controls, macros, screenshot, and dock hook",
+          "web-client: add in-session floating camera preview dialog"
+        ]
+      },
+      {
+        "tag": "1.8.1",
+        "date": "2026-12-04",
+        "notes": [
+          "devices: encode device UUID in API paths",
+          "server: support WebSocket upgrades, streaming uploads, and proxy headers in native server",
+          "updater: replace Done+Close with Refresh page and hide stale succeeded banner",
+          "updater: suppress transient polling error toasts during update restarts",
+          "web-client: support TOTP two-factor authentication"
+        ]
+      },
+      {
+        "tag": "1.8.0",
+        "date": "2026-11-22",
+        "notes": [
+          "add --provenance=false to imagetools create for ACR",
+          "custom-client: remove redundant cancel button from build modal footer",
+          "disable provenance for ACR compatibility",
+          "i18n: migrate nexus translation keys to customClient namespace",
+          "nginx: auto-detect DNS resolver from /etc/resolv.conf"
+        ]
+      },
+      {
+        "tag": "1.7.0",
+        "date": "2026-10-18",
+        "notes": [
+          "align frontend API types with backend definitions",
+          "ci: use App token for release push",
+          "dashboard: use dashboard.view permission, add device name search and CSV export",
+          "login: render alternative login methods below the Login button",
+          "add hbbs and hbbr management dashboard"
+        ]
+      },
+      {
+        "tag": "1.6.1",
+        "date": "2026-10-01",
+        "notes": [
+          "respect backend pageSize limit of 100 in remaining callers",
+          "users: prevent system owner status and deletion actions",
+          "users: remove obsolete admin toggle from edit user modal"
+        ]
+      }
+    ]
+  },
+  "pair": true
+}

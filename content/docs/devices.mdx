@@ -1,0 +1,14 @@
+---
+title: Check why a device is offline
+---
+
+In Devices, search for the ID shown by the client using an administrator account. Distinguish a missing record from one marked offline.
+
+## Steps
+
+1. Verify that the client uses your hbbs for ID service and Console for its API. They serve different purposes.
+2. Check deleted devices for the ID and confirm the device is enabled.
+3. If only one colleague cannot see it, check their role for `devices.view` in that device group.
+4. For an offline record, check TCP and UDP connectivity to port 21116 on the ID server. Check again after the next heartbeat.
+
+![Check why a device is offline](/images/Devices.png)

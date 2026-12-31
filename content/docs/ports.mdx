@@ -1,0 +1,18 @@
+---
+title: Check network ports
+---
+
+Identify whether the failure affects the web interface, ID service or relay. Check the generated Compose file for custom mappings.
+
+## Default ports
+
+| Port | Purpose |
+| --- | --- |
+| 21114 TCP | Default Console entry |
+| 21115 TCP | NAT test |
+| 21116 TCP / UDP | ID service |
+| 21117 TCP | Relay |
+| 21118 / 21119 TCP | ID and relay WebSocket upstreams |
+| 21120 TCP | Internal companion management API |
+
+Use `http://hbbs:21120` on the shared Compose network. Keep management internal. Restrict direct access to WebSocket upstreams when browser sessions use the Console gateway.

@@ -1,0 +1,15 @@
+---
+title: Investigate server errors
+---
+
+Note the time and device ID first. In Docker deployments, inspect logs from the Compose directory without entering the container.
+
+## Procedure
+
+```sh
+docker compose logs --since 15m rustdesk-console rustdesk-console-web
+```
+
+Compare proxy errors with backend responses from the same interval. The default `DB_LOG=errors` covers failed and slow queries. `DB_SLOW_QUERY_MS` defaults to 1000 milliseconds.
+
+Use `LOG_LEVEL=debug` briefly to capture request and heartbeat details. Restore the previous level afterwards. Remove identifiers and credentials before sharing logs.

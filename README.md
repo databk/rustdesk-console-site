@@ -43,3 +43,15 @@ docker compose down
 - /api/search 是浏览器搜索的静态索引。
 
 当前测试覆盖路由、文档检索、MCP、主题、截图切换、导航及窄屏布局。产品安装教程尚需在独立环境进行端到端部署验证。
+
+## 发布数据与部署验证
+
+运行 `pnpm sync:releases` 通过已登录的 GitHub CLI 读取两个项目的稳定发行版、标签提交及清单。只在全部读取成功后写入 src/data/releases.json。核对差异后提交快照。普通离线构建使用已提交的快照。若协议或版本范围不兼容，向导禁用配置生成。
+
+设置 TEST_COMPOSE=1 后运行 `pnpm test:browser` 会检查实际下载的两套配置。需要 Docker Compose，测试只解析配置。
+
+构建时设置 SITE_URL 为正式站点 HTTPS 根地址，生成 canonical、hreflang 和站点地图。未设置时 robots.txt 禁止抓取预览站。
+
+src/data/console-compose.yml 来自 rustdesk-console 的 docs/readme-redesign。同步模板后需重新验证端口映射、镜像标签与可选服务。不要将生成的 console.env 提交到仓库。
+
+使用 `pnpm build:release` 在构建前自动刷新版本，联网失败时保留并检查上次快照。设定 TEST_DEPLOY=1 可在运行浏览器测试时启动隔离的 SQLite 容器，需预先拉取快照中对应的两个 Docker Hub 镜像。测试使用临时数据卷和随机回环端口，退出时清理。

@@ -1,0 +1,13 @@
+---
+title: Choose an installation method
+---
+
+Check the host OS, processor architecture and whether a RustDesk server already exists.
+
+## Steps
+
+- **Docker**: Generate a matched configuration in the [wizard](/en/deploy/).
+- **Linux**: Identify glibc or musl and select both packages for your architecture in [Downloads](/en/download/).
+- **Windows and macOS**: Select the matching standalone binary or archive. Use x64 on Windows and arm64 on Apple Silicon.
+- **Debian, Synology and fnOS**: Follow the [packaging guide](https://github.com/databk/rustdesk-console/blob/docs/readme-redesign/packaging/README.md) for packages releases. These bundles exclude hbbs and hbbr.
+- **OpenWrt**: For 25.12 or newer, check the [OpenWrt guide](https://github.com/databk/rustdesk-console/blob/docs/readme-redesign/openwrt/README.md) for a matching nightly build.

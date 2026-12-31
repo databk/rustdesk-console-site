@@ -1,0 +1,12 @@
+---
+title: Separate cloned Windows devices
+---
+
+Use clone isolation when imaged computers report a shared UUID but distinct numeric RustDesk IDs. It does not distinguish machines that also share the same numeric ID.
+
+## Procedure
+
+1. Back up the database and pause new registrations during a maintenance window.
+2. Enable **Device Clone Isolation** in Settings → General and save.
+3. With multiple replicas, allow at least one refresh interval (60 seconds) before reconnecting two test clients.
+4. Look up both IDs and confirm each record persists independently. The client connection IDs should remain unchanged.

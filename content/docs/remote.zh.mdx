@@ -1,0 +1,14 @@
+---
+title: 启用浏览器远控
+---
+
+先确认被控设备在线，并准备服务端公钥。浏览器连接需要管理员启用网关和角色授权。
+
+## 操作步骤
+
+1. 打开设置中的网页客户端，填写控制台后端可达的 ID 和中继 WebSocket 地址。配套 Compose 网络示例为 `ws://hbbs:21118` 和 `ws://hbbr:21119`。
+2. 使用 `id_ed25519.pub` 中的公钥，核对站点前端地址，保存并运行连通性检查。
+3. 在目标设备组授予 `web_client.connect`。如需传输文件，同一角色还需 `web_client.file_transfer`。
+4. 在设备列表中发起获授权的连接。若失败，检查反向代理能否转发 `/api/web-client/socket` 的 WebSocket 升级请求。
+
+![启用浏览器远控](/images/Web-Client-Settings-zh.png)

@@ -5,3 +5,5 @@ dist/
 *.log
 .pnpm-store/
 .playwright/
+console.env
+src/data/releases.json.tmp
