@@ -1,0 +1,26 @@
+---
+title: 使用 Docker Compose 部署
+description: 用已有的 RustDesk 服务端和新的控制台完成第一次登录。
+---
+
+## 准备文件
+
+在已安装 Docker Compose 的主机上新建空目录。从同一版本取出 [docker-compose.yml](https://github.com/databk/rustdesk-console/blob/docs/readme-redesign/docker-compose.yml) 和 [.env.example](https://github.com/databk/rustdesk-console/blob/docs/readme-redesign/.env.example)，放入目录并将后者复制为 `.env`。
+
+## 配置与启动
+
+在本机用 `openssl rand -hex 32` 生成随机密钥。将结果保存在 `.env` 的 `JWT_SECRET` 中，取消该行注释。不要公开此文件。
+
+默认启动前端与后端，沿用已有的 hbbs 和 hbbr。在该目录运行：
+
+```sh
+docker compose config --quiet
+docker compose up -d
+docker compose ps
+```
+
+## 验证
+
+从受信任的网络访问 `http://<服务器IP>:21114/setup` 并创建首个管理员。首次设置完成前，请限制其他人访问此地址。
+
+[接入第一台设备](/zh/docs/#接入设备)

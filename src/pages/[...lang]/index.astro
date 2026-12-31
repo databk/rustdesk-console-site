@@ -1,0 +1,247 @@
+---
+import Layout from '@/layouts/Layout.astro';
+import {
+  ArrowRight,
+  MonitorPlay,
+  SunMoon,
+  Menu,
+  Globe,
+  ChevronRight,
+  Box,
+  Users,
+  Network,
+  X,
+} from 'lucide-react';
+import '@/styles/home.css';
+export const prerender = true;
+export const getStaticPaths = () => ['zh', 'en'].map((lang) => ({ params: { lang } }));
+const lang = Astro.params.lang;
+const zh = lang === 'zh';
+const t = (cn: string, en: string) => (zh ? cn : en);
+const title = t('让 RustDesk 管理更简单', 'RustDesk Management, Simplified.');
+const description = t(
+  '开源、自托管的 RustDesk 集中管理平台。统一管理设备、用户、权限与远程连接。',
+  'An open-source, self-hosted management platform for RustDesk. Manage devices, users, permissions, and remote connections in one place.',
+);
+const docs = '/' + lang + '/docs/';
+const repo = 'https://github.com/databk/rustdesk-console';
+const suffix = zh ? '-zh.png' : '.png';
+const panels = [
+  ['Dashboard', t('仪表盘', 'Dashboard')],
+  ['Devices', t('设备管理', 'Devices')],
+  ['Roles', t('角色权限', 'Roles')],
+  ['Server-Management', t('服务器管理', 'Servers')],
+];
+const features = [
+  [
+    Box,
+    t('集中管理设备', 'Organize devices'),
+    t(
+      '按部门整理设备，查看在线状态，快速找到需要支持的电脑。',
+      'Group devices by department, check availability and find the computer that needs support.',
+    ),
+  ],
+  [
+    Users,
+    t('按职责分配权限', 'Delegate access'),
+    t(
+      '用角色和设备组划分管理范围，分别授权远控、文件传输和摄像头访问。',
+      'Scope roles to device groups and grant separate permissions for desktop, files and cameras.',
+    ),
+  ],
+  [
+    Network,
+    t('管理中继节点', 'Manage relays'),
+    t(
+      '接入配套服务端后，在控制台查看节点状态、活动会话与日志。',
+      'Connect the companion server to inspect relay status, active sessions and logs.',
+    ),
+  ],
+] as const;
+---
+
+<Layout lang={lang} title={title} description={description}>
+  <div class="site">
+    <header>
+      <nav>
+        <a class="brand" href={'/' + lang + '/'}>
+          <span>
+            <img src="/images/header-light.svg" alt="" />
+          </span>
+          RustDesk Console
+        </a>
+        <div class="links" id="links">
+          <a href="#features">{t('功能', 'Features')}</a>
+          <a href={docs}>{t('文档', 'Docs')}</a>
+          <a href="#faq">{t('常见问题', 'FAQ')}</a>
+          <a href={repo + '/releases'}>{t('发行版本', 'Releases')}</a>
+        </div>
+        <div class="tools">
+          <a id="language" href={zh ? '/en/' : '/zh/'}>
+            <Globe size={16} />
+            {zh ? 'EN' : '中文'}
+          </a>
+          <button id="theme" aria-label={t('切换主题', 'Switch theme')}>
+            <SunMoon size={19} />
+          </button>
+          <button
+            id="menu"
+            aria-controls="links"
+            aria-expanded="false"
+            aria-label={t('导航', 'Navigation')}
+          >
+            <Menu size={19} />
+          </button>
+          <a class="github" href={repo}>
+            GitHub ↗
+          </a>
+        </div>
+      </nav>
+    </header>
+    <main>
+      <section class="hero">
+        <a class="badge" href={repo + '/blob/docs/readme-redesign/LICENSE'}>
+          <i></i>
+          {t('开源 · 自托管', 'Open source · Self-hosted')} <b>AGPL-3.0</b>
+          <ChevronRight size={14} />
+        </a>
+        <h1>
+          {zh ? '让 RustDesk ' : 'RustDesk Management,'}
+          <em>{zh ? '管理更简单' : ' Simplified.'}</em>
+        </h1>
+        <p>{description}</p>
+        <div class="actions">
+          <a class="primary" href={docs + 'deploy/'}>
+            {t('快速部署', 'Deploy now')}
+            <ArrowRight size={18} />
+          </a>
+          <button id="preview">
+            <MonitorPlay size={19} />
+            {t('产品预览', 'Product tour')}
+          </button>
+        </div>
+        <div class="screen">
+          <div class="tabs">
+            {panels.map(([file, label], index) => (
+              <button data-src={'/images/' + file + suffix} aria-pressed={index === 0}>
+                {label}
+              </button>
+            ))}
+          </div>
+          <img
+            id="product"
+            width="2520"
+            height="1418"
+            fetchpriority="high"
+            alt={panels[0][1]}
+            src={'/images/Dashboard' + suffix}
+          />
+        </div>
+      </section>
+      <section class="features" id="features">
+        <h2>{t('从设备接入到日常运维', 'From onboarding to daily operations')}</h2>
+        <div>
+          {features.map(([Icon, name, detail]) => (
+            <article>
+              <Icon size={26} />
+              <h3>{name}</h3>
+              <p>{detail}</p>
+            </article>
+          ))}
+        </div>
+      </section>
+      <section id="faq">
+        <h2>{t('常见问题', 'Frequently asked questions')}</h2>
+        {[
+          [
+            t('需要更换现有的 RustDesk 客户端吗？', 'Do I need a different RustDesk client?'),
+            t(
+              '可以继续使用标准客户端，在网络设置中填写 ID 服务器和 Console API 地址。',
+              'Keep the standard client. Configure the ID server and Console API address in network settings.',
+            ),
+          ],
+          [
+            t('已有 hbbs 和 hbbr，可以只安装控制台吗？', 'Can I keep my existing hbbs and hbbr?'),
+            t(
+              '可以。集中管理中继节点需要配套服务端提供的 /v1 管理接口。',
+              'Yes. Centralized relay management requires the /v1 API of the companion server.',
+            ),
+          ],
+          [
+            t('浏览器远控需要额外配置吗？', 'Is browser access enabled by default?'),
+            t(
+              '需要。管理员须先在 Web 客户端设置中配置网关并为对应角色授权。',
+              'No. Configure the gateway in Web Client settings and grant access to the appropriate roles.',
+            ),
+          ],
+        ].map(([q, a]) => (
+          <details>
+            <summary>{q}</summary>
+            <p>{a}</p>
+          </details>
+        ))}
+      </section>
+    </main>
+    <footer>
+      RustDesk Console <a href={docs}>{t('文档', 'Docs')}</a>
+      <a href={repo + '/issues'}>{t('反馈', 'Issues')}</a>
+      <a href="https://discord.gg/vrQSJfqpwD">Discord</a>
+    </footer>
+    <dialog aria-label={t('产品预览', 'Product tour')}>
+      <form method="dialog">
+        <button aria-label={t('关闭', 'Close')}>
+          <X />
+        </button>
+      </form>
+      <img alt="" />
+    </dialog>
+  </div>
+  <script>
+    document.addEventListener('astro:page-load', () => {
+      const site = document.querySelector('.site');
+      if (!site) return;
+      const menu = site.querySelector<HTMLButtonElement>('#menu')!;
+      menu.onclick = () =>
+        menu.setAttribute(
+          'aria-expanded',
+          String(site!.querySelector('#links')!.classList.toggle('open')),
+        );
+      site.querySelectorAll('#links a').forEach((a) =>
+        a.addEventListener('click', () => {
+          site!.querySelector('#links')!.classList.remove('open');
+          menu.setAttribute('aria-expanded', 'false');
+        }),
+      );
+      const product = site.querySelector<HTMLImageElement>('#product')!;
+      const dialog = site.querySelector('dialog')!;
+      const tabs = site.querySelectorAll<HTMLButtonElement>('[data-src]');
+      function sync() {
+        const tab = site!.querySelector<HTMLButtonElement>('[aria-pressed=true]')!;
+        product.src = tab.dataset.src!.replace(
+          '/Dashboard',
+          document.documentElement.classList.contains('dark') ? '/Dashboard-Dark' : '/Dashboard',
+        );
+        product.alt = tab.innerText;
+      }
+      tabs.forEach(
+        (tab) =>
+          (tab.onclick = () => {
+            tabs.forEach((t) => t.setAttribute('aria-pressed', String(tab === t)));
+            sync();
+          }),
+      );
+      site.querySelector<HTMLButtonElement>('#preview')!.onclick = () => {
+        const img = dialog.querySelector('img')!;
+        img.src = product.src;
+        img.alt = product.alt;
+        dialog.showModal();
+      };
+      site.querySelector<HTMLButtonElement>('#theme')!.onclick = () => {
+        const dark = document.documentElement.classList.toggle('dark');
+        localStorage.setItem('theme', dark ? 'dark' : 'light');
+        sync();
+      };
+      sync();
+    });
+  </script>
+</Layout>

@@ -1,0 +1,26 @@
+---
+title: Deploy with Docker Compose
+description: Use an existing RustDesk server and sign in to a new Console.
+---
+
+## Prepare the files
+
+On a host with Docker Compose, create an empty directory. Place [docker-compose.yml](https://github.com/databk/rustdesk-console/blob/docs/readme-redesign/docker-compose.yml) and [.env.example](https://github.com/databk/rustdesk-console/blob/docs/readme-redesign/.env.example) from the same version there. Copy the latter to `.env`.
+
+## Configure and start
+
+Generate a random key locally with `openssl rand -hex 32`. Uncomment `JWT_SECRET` in `.env` and set it to that value. Keep the file private.
+
+The default configuration starts the frontend and backend alongside your existing hbbs and hbbr. Run these commands from the directory you created:
+
+```sh
+docker compose config --quiet
+docker compose up -d
+docker compose ps
+```
+
+## Verify
+
+Open `http://<server-ip>:21114/setup` on a trusted network and create the first administrator. Restrict access until setup is complete.
+
+[Connect your first device](/en/docs/#connect-a-device)

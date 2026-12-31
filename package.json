@@ -1,0 +1,43 @@
+{
+  "name": "rustdesk-console-site",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@11.25.0",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "start": "node dist/server/entry.mjs",
+    "check": "astro check",
+    "test": "node tests/smoke.mjs",
+    "test:browser": "node tests/browser.mjs"
+  },
+  "dependencies": {
+    "@astrojs/mdx": "8.2.1",
+    "@astrojs/node": "11.2.3",
+    "@astrojs/react": "7.1.11",
+    "@fumadocs/astro": "0.5.1",
+    "@fumadocs/language": "0.2.23",
+    "@modelcontextprotocol/server": "2.6.0",
+    "@tailwindcss/vite": "4.3.5",
+    "astro": "7.5.5",
+    "fumadocs-core": "17.0.8",
+    "fumadocs-ui": "17.0.8",
+    "lucide-react": "1.97.0",
+    "motion": "15.0.4",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "tailwindcss": "4.3.5",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@astrojs/check": "0.9.12",
+    "@types/mdx": "2.0.14",
+    "@types/node": "24.19.5",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "playwright-core": "1.66.1",
+    "prettier": "3.10.3",
+    "prettier-plugin-astro": "1.1.2",
+    "typescript": "6.0.3"
+  }
+}

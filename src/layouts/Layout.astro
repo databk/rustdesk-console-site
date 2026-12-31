@@ -1,0 +1,38 @@
+---
+import '../styles/global.css';
+import { ClientRouter } from 'astro:transitions';
+const { lang, title, description } = Astro.props;
+---
+
+<!doctype html>
+<html lang={lang === 'zh' ? 'zh-CN' : 'en'}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title} · RustDesk Console</title>
+    <meta name="description" content={description} />
+    <script is:inline>
+      function applySiteTheme() {
+        const mode = localStorage.getItem('theme');
+        document.documentElement.classList.toggle(
+          'dark',
+          mode === 'dark' ||
+            ((!mode || mode === 'system') && matchMedia('(prefers-color-scheme: dark)').matches),
+        );
+      }
+      applySiteTheme();
+      document.addEventListener('astro:after-swap', applySiteTheme);
+    </script>
+    <script>
+      document.addEventListener('astro:page-load', () => {
+        const locale = location.pathname.split('/')[1];
+        if (['zh', 'en'].includes(locale))
+          document.cookie = 'language=' + locale + '; Path=/; SameSite=Lax; Max-Age=31536000';
+      });
+    </script>
+    <ClientRouter />
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>
