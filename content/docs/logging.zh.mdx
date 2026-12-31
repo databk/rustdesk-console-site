@@ -1,0 +1,15 @@
+---
+title: 定位服务端错误
+---
+
+先记下问题发生的时间与设备 ID。Docker 部署可在 Compose 目录读取服务日志，无需直接进入容器。
+
+## 操作说明
+
+```sh
+docker compose logs --since 15m rustdesk-console rustdesk-console-web
+```
+
+先检查前端代理错误，再对照同一时段的后端响应。默认 `DB_LOG=errors` 包含失败与慢查询，`DB_SLOW_QUERY_MS` 默认 1000 毫秒。
+
+仅在短时间诊断时使用 `LOG_LEVEL=debug`，它会增加逐请求和心跳日志。排查后恢复原级别。分享日志前移除标识符与凭据。

@@ -1,0 +1,12 @@
+---
+title: Restore a deleted device
+---
+
+Console keeps a deletion record to stop a running client from immediately registering again. Reinstalling the client usually does not resolve this.
+
+## Procedure
+
+1. Open Devices → Deleted devices from the toolbar.
+2. Verify which machine the record belongs to. A replacement can reuse the same numeric ID.
+3. Choose **Restore** and return to Devices after the next client heartbeat.
+4. If a server ban remains, check the management connection and token. Direct database deletion skips server-side unblocking.

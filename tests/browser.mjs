@@ -127,7 +127,12 @@ try {
     const compose = await readDownload('docker-compose.yml'),
       env = await readDownload('console.env');
     assert.match(env, /JWT_SECRET=[a-f0-9]{64}/);
-    assert.match(compose, /rustdesk-console:\d+\./);
+    const images = compose
+      .split('\n')
+      .filter((line) => line.includes('image:') && line.includes('/databk/rustdesk-console'));
+    assert.equal(images.length, 3);
+    for (const image of images)
+      assert.match(image.trim(), scenario === 'new' ? /:latest$/ : /:[0-9]+\.[0-9]+\.[0-9]+$/);
     if (process.env.TEST_DEPLOY && scenario === 'existing')
       await (await import('./deploy.mjs')).verifyDeployment(compose, env);
     if (process.env.TEST_COMPOSE) {

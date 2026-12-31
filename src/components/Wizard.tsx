@@ -75,10 +75,12 @@ export default function Wizard({ lang, pair }: { lang: string; pair: string[] | 
     lines.push(
       'COMPOSE_PROFILES=' + [server && 'server', updater && 'updater'].filter(Boolean).join(','),
     );
-    const compose = template
-      .replaceAll('rustdesk-console:latest', 'rustdesk-console:' + pair[0])
-      .replace('rustdesk-console-web:latest', 'rustdesk-console-web:' + pair[1])
-      .replace('21114:80', port + ':80');
+    const images = updater
+      ? template
+      : template
+          .replaceAll('rustdesk-console:latest', 'rustdesk-console:' + pair[0])
+          .replace('rustdesk-console-web:latest', 'rustdesk-console-web:' + pair[1]);
+    const compose = images.replace('21114:80', port + ':80');
     setOutput({ compose, env: lines.join('\n') + '\n', port });
   }
   return (
@@ -222,7 +224,16 @@ export default function Wizard({ lang, pair }: { lang: string; pair: string[] | 
         <section className="panel result" aria-live="polite">
           <h2>03 · {t('下载与运行', 'Download and run')}</h2>
           <p>
-            Console {pair[0]} · Web UI {pair[1]}
+            {updater ? (
+              t(
+                '更新模式使用官方 :latest 标签，实际版本以拉取时为准。',
+                'Managed updates require official :latest tags. Versions are resolved at pull time.',
+              )
+            ) : (
+              <>
+                Console {pair[0]} · Web UI {pair[1]}
+              </>
+            )}
           </p>
           {output ? (
             <>

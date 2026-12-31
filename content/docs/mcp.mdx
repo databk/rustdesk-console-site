@@ -1,0 +1,13 @@
+---
+title: Connect an AI client to these docs
+---
+
+These public tools read website documentation only. They cannot access your Console instance, devices or runtime configuration.
+
+## Procedure
+
+1. Add this site’s `/api/mcp` endpoint in a remote MCP client. Do not supply Console admin credentials.
+2. Use `list_pages` for the index and `search` for “device” with locale `en`.
+3. Read `/en/docs/devices` using `get_page`. Check the instructions against your installed version.
+
+You can also read the [index](/llms.txt) or [full documentation](/llms-full.txt).

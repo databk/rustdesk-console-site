@@ -1,0 +1,12 @@
+---
+title: Back up data and application files
+---
+
+Include both the database and application files such as avatars and custom client artifacts. Record both component versions for a restore test.
+
+## Procedure
+
+1. For an offline SQLite backup, stop writes first. Copy `rustdesk-console.db` and any matching `-wal`, `-shm` or `-journal` files. Use the SQLite online backup API for a live system.
+2. For MySQL or MariaDB, take a consistent export of the application schema.
+3. Save application files alongside the database. Check companion server data separately. Console update backups do not cover every service.
+4. Restore a copy in isolation and verify users, devices and files. Keep restore tests off the production database.

@@ -1,1 +1,27 @@
-{"pages":["index","install","deploy","devices","roles","contacts","remote","servers","audit","..."]}
+{
+  "pages": [
+    "index",
+    "install",
+    "deploy",
+    "---Devices and access---",
+    "devices",
+    "restore",
+    "clone",
+    "groups",
+    "roles",
+    "contacts",
+    "policies",
+    "remote",
+    "---Administration---",
+    "servers",
+    "clients",
+    "audit",
+    "update",
+    "backup",
+    "logging",
+    "---Reference---",
+    "ports",
+    "mcp",
+    "..."
+  ]
+}

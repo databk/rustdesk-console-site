@@ -1,0 +1,27 @@
+{
+  "pages": [
+    "index",
+    "install",
+    "deploy",
+    "---设备与访问---",
+    "devices",
+    "restore",
+    "clone",
+    "groups",
+    "roles",
+    "contacts",
+    "policies",
+    "remote",
+    "---管理与运维---",
+    "servers",
+    "clients",
+    "audit",
+    "update",
+    "backup",
+    "logging",
+    "---技术参考---",
+    "ports",
+    "mcp",
+    "..."
+  ]
+}
