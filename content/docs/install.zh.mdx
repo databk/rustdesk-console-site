@@ -1,0 +1,13 @@
+---
+title: 选择安装方式
+---
+
+先确认运行系统、处理器架构，以及是否已有 RustDesk 服务端。
+
+## 操作步骤
+
+- **Docker**：使用[部署向导](/zh/deploy/)生成一组匹配的配置。
+- **Linux**：区分 glibc 和 musl，在[下载中心](/zh/download/)选择对应架构的前后端包。
+- **Windows 和 macOS**：选择对应平台的独立可执行文件或压缩包。Windows 选择 x64，Apple Silicon 选择 arm64。
+- **Debian、群晖与飞牛**：查看[系统包指南](https://github.com/databk/rustdesk-console/blob/docs/readme-redesign/packaging/README.zh-CN.md)，从 packages 系列发行版获取对应包。系统包不含 hbbs / hbbr。
+- **OpenWrt**：25.12 及以上版本可按 [OpenWrt 指南](https://github.com/databk/rustdesk-console/blob/docs/readme-redesign/openwrt/README.zh-CN.md)选择对应架构的 Nightly 包。

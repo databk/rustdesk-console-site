@@ -1,0 +1,241 @@
+.site [aria-current='page'],
+.site .textlink,
+.page a:hover,
+.page article svg {
+  color: var(--blue);
+}
+.site .page {
+  max-width: 1140px;
+  margin: auto;
+  padding: 62px 26px 100px;
+  min-height: 85vh;
+  overflow-wrap: anywhere;
+}
+.site:has(.page) {
+  background: radial-gradient(ellipse 70% 400px at 75% 0, #208fff16, transparent), var(--paper);
+}
+.page .intro {
+  margin-bottom: 40px;
+}
+.page .intro span,
+.page .pair span {
+  color: var(--blue);
+  font-size: 13px;
+  font-weight: 650;
+  letter-spacing: 0.05em;
+}
+.site .page h1 {
+  font-size: clamp(32px, 4.5vw, 56px);
+  margin: 12px 0 16px;
+}
+.site .page h2 {
+  text-align: left;
+  font-size: 24px;
+  margin: 0 0 12px;
+  line-height: 1.45;
+}
+.site .page p {
+  margin: 8px 0 16px;
+}
+.cards,
+.wizard,
+.showcase {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+}
+.showcase {
+  align-items: center;
+  grid-template-columns: 2fr 3fr;
+  gap: 52px;
+  padding: 46px 0;
+  border-top: 1px solid var(--line);
+}
+.showcase img {
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  box-shadow: 0 10px 34px #5279bd18;
+}
+.panel {
+  display: block;
+  padding: 30px;
+  border-radius: 18px;
+  border: 1px solid var(--line);
+  background: var(--paper);
+}
+.cards .panel:hover {
+  box-shadow: 0 12px 36px #2967c616;
+  border-color: var(--blue);
+}
+.cards .panel > svg {
+  color: var(--blue);
+  margin-bottom: 22px;
+}
+.cards h2,
+.pair,
+.asset,
+.asset a,
+.page .cta,
+.filter,
+.files,
+.wizard .check {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.pair,
+.asset {
+  justify-content: space-between;
+}
+.site .pair {
+  background: linear-gradient(115deg, #1489ff12, #00cfce0d);
+}
+.site .pair h2 {
+  margin: 6px 0 0;
+}
+.site .cta {
+  background: #0865db;
+  color: white !important;
+  font-weight: 600;
+  padding: 13px 21px;
+  border-radius: 10px;
+  justify-content: center;
+}
+.filter,
+.files {
+  margin: 26px 0;
+  flex-wrap: wrap;
+}
+.filter button,
+.files button {
+  font-weight: 600;
+  border-radius: 9px;
+  padding: 8px 14px;
+  border: 1px solid var(--line);
+  font-size: 14px;
+}
+.filter [aria-pressed='true'],
+.files button {
+  background: #1382ff12;
+  color: var(--blue);
+}
+.release,
+.wizard section {
+  margin-bottom: 20px;
+}
+.release[hidden] {
+  display: none;
+}
+.asset {
+  padding-top: 18px;
+}
+.asset > div {
+  min-width: 0;
+}
+.asset a {
+  font-weight: 570;
+  font-size: 15px;
+}
+.asset svg {
+  flex: none;
+  color: var(--blue);
+}
+.asset small,
+.release time,
+.asset code {
+  color: var(--muted);
+}
+.asset small {
+  white-space: nowrap;
+}
+.asset code {
+  display: block;
+  font-size: 12px;
+  margin: 4px 0 0 29px;
+}
+.release ul {
+  margin: 12px 0 22px 18px;
+  list-style: disc;
+  line-height: 1.85;
+  color: var(--muted);
+}
+.wizard {
+  align-items: start;
+}
+.site .wizard h2 {
+  font-size: 20px;
+}
+.site .wizard label + h2 {
+  margin-top: 30px;
+}
+.wizard label {
+  display: grid;
+  gap: 7px;
+  font-size: 14px;
+  font-weight: 550;
+  margin: 16px 0;
+}
+.wizard :is(select, input:not([type='checkbox'])) {
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  padding: 11px;
+  background: var(--paper);
+  color: var(--ink);
+  width: 100%;
+  min-width: 0;
+}
+.wizard .check {
+  display: flex;
+}
+.wizard input[type='checkbox'] {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--blue);
+}
+.wizard .cta {
+  margin-top: 24px;
+  width: 100%;
+}
+.site .wizard [role='alert'] {
+  color: #dc5123;
+}
+.wizard pre {
+  background: #0a1930;
+  color: #d6edff;
+  font-size: 13px;
+  padding: 15px;
+  border-radius: 12px;
+  white-space: pre-wrap;
+  margin-bottom: 12px;
+}
+@media (max-width: 760px) {
+  .site .page {
+    padding: 35px 16px 70px;
+  }
+  .cards,
+  .showcase,
+  .wizard {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+  }
+  .site .page h2 {
+    font-size: 20px;
+  }
+  .panel {
+    padding: 20px;
+  }
+  .pair {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+  .asset {
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+  .asset small {
+    margin-left: 29px;
+  }
+  .filter {
+    gap: 6px;
+  }
+}

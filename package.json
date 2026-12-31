@@ -8,8 +8,10 @@
     "build": "astro build",
     "start": "node dist/server/entry.mjs",
     "check": "astro check",
-    "test": "node tests/smoke.mjs",
-    "test:browser": "node tests/browser.mjs"
+    "test": "node --test tests/releases.test.mjs && node tests/links.mjs && node tests/smoke.mjs",
+    "test:browser": "node tests/browser.mjs",
+    "sync:releases": "node scripts/releases.mjs",
+    "build:release": "node scripts/refresh.mjs && astro build"
   },
   "dependencies": {
     "@astrojs/mdx": "8.2.1",

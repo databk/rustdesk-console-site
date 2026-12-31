@@ -1,0 +1,100 @@
+---
+import Layout from './Layout.astro';
+import { Globe, Menu, SunMoon } from 'lucide-react';
+import '@/styles/home.css';
+import '@/styles/pages.css';
+interface Props {
+  lang: string;
+  title: string;
+  description: string;
+  section?: string;
+}
+const { lang, title, description, section } = Astro.props;
+const zh = lang === 'zh';
+const t = (cn: string, en: string) => (zh ? cn : en);
+const docs = '/' + lang + '/docs/';
+const repo = 'https://github.com/databk/rustdesk-console';
+const links = [
+  ['features', t('功能', 'Features')],
+  ['docs', t('文档', 'Docs')],
+  ['download', t('下载', 'Download')],
+  ['changelog', t('更新日志', 'Changelog')],
+  ['deploy', t('部署向导', 'Deploy')],
+  ['community', t('社区', 'Community')],
+];
+---
+
+<Layout lang={lang} title={title} description={description}>
+  <div class="site">
+    <header>
+      <nav>
+        <a class="brand" href={'/' + lang + '/'}>
+          <span>
+            <img src="/images/header-light.svg" alt="" />
+          </span>
+          RustDesk Console
+        </a>
+        <div class="links" id="links">
+          {links.map(([path, label]) => (
+            <a
+              href={'/' + lang + '/' + path + '/'}
+              aria-current={section === path ? 'page' : undefined}
+            >
+              {label}
+            </a>
+          ))}
+        </div>
+        <div class="tools">
+          <a id="language" href={(zh ? '/en/' : '/zh/') + (section ? section + '/' : '')}>
+            <Globe size={16} />
+            {zh ? 'EN' : '中文'}
+          </a>
+          <button id="theme" aria-label={t('切换主题', 'Switch theme')}>
+            <SunMoon size={19} />
+          </button>
+          <button
+            id="menu"
+            aria-controls="links"
+            aria-expanded="false"
+            aria-label={t('导航', 'Navigation')}
+          >
+            <Menu size={19} />
+          </button>
+          <a class="github" href={repo}>
+            GitHub ↗
+          </a>
+        </div>
+      </nav>
+    </header>
+    <slot />
+    <footer>
+      RustDesk Console <a href={docs}>{t('文档', 'Docs')}</a>
+      <a href={repo + '/issues'}>{t('反馈', 'Issues')}</a>
+      <a href="https://discord.gg/vrQSJfqpwD">Discord</a>
+    </footer>
+  </div>
+  <script>
+    document.addEventListener('astro:page-load', () => {
+      const site = document.querySelector('.site');
+      if (!site) return;
+      const menu = site.querySelector<HTMLButtonElement>('#menu')!;
+      menu.onclick = () =>
+        menu.setAttribute(
+          'aria-expanded',
+          String(site!.querySelector('#links')!.classList.toggle('open')),
+        );
+      site.querySelectorAll('#links a').forEach((a) =>
+        a.addEventListener('click', () => {
+          site!.querySelector('#links')!.classList.remove('open');
+          menu.setAttribute('aria-expanded', 'false');
+        }),
+      );
+
+      site.querySelector<HTMLButtonElement>('#theme')!.onclick = () => {
+        const dark = document.documentElement.classList.toggle('dark');
+        localStorage.setItem('theme', dark ? 'dark' : 'light');
+        document.dispatchEvent(new Event('site:theme'));
+      };
+    });
+  </script>
+</Layout>

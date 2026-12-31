@@ -1,0 +1,14 @@
+---
+title: Limit support access to one device group
+---
+
+Suppose a technician should access only the finance test PC. Validate the result using a regular test account. The system owner has broader access.
+
+## Steps
+
+1. Create a device group under Groups and add the test PC. User groups organize people separately.
+2. In Roles, grant device viewing and browser connection only for this device group. Leave file transfer and camera access unassigned.
+3. Assign the role to the test account. Check for broader grants on its other roles.
+4. Sign in with a separate browser session. Confirm the PC appears, another group remains inaccessible and file transfer is unavailable.
+
+![Limit support access to one device group](/images/Roles.png)
