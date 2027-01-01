@@ -1,0 +1,65 @@
+---
+const strands = Array.from({ length: 28 }, (_, i) => i);
+---
+
+<svg
+  class="streams"
+  preserveAspectRatio="none"
+  viewBox="0 0 1600 760"
+  fill="none"
+  aria-hidden="true"
+>
+  <defs>
+    <linearGradient id="flow">
+      <stop stop-color="#3785ff" />
+      <stop offset=".32" stop-color="#5360ff" />
+      <stop offset=".71" stop-color="#18bce7" />
+      <stop offset="1" stop-color="#269cff" />
+    </linearGradient>
+  </defs>
+  {strands.map((i) => (
+    <path
+      d={
+        'M-100 ' +
+        (197 + 9 * i) +
+        ' C220 ' +
+        (640 - 4 * i) +
+        ' 388 ' +
+        (247 + 7 * i) +
+        ' 719 ' +
+        (472 + 6 * i) +
+        ' S1350 ' +
+        (625 - 17 * i) +
+        ' 1720 ' +
+        (135 + 13 * i)
+      }
+      stroke="url(#flow)"
+      opacity={0.08 + 0.08 * Math.sin(i / 8)}
+      stroke-width="1"
+    />
+  ))}
+  {[3, 11, 21].map((i, j) => (
+    <path
+      class="signal"
+      style={'animation-delay:-' + j * 2.6 + 's'}
+      pathLength="100"
+      d={
+        'M-100 ' +
+        (197 + 9 * i) +
+        ' C220 ' +
+        (640 - 4 * i) +
+        ' 388 ' +
+        (247 + 7 * i) +
+        ' 719 ' +
+        (472 + 6 * i) +
+        ' S1350 ' +
+        (625 - 17 * i) +
+        ' 1720 ' +
+        (135 + 13 * i)
+      }
+      stroke="url(#flow)"
+      stroke-linecap="round"
+      stroke-width="2"
+    />
+  ))}
+</svg>

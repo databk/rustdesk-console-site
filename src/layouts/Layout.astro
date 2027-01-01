@@ -9,7 +9,7 @@ const canonical = Astro.site ? new URL(path, Astro.site) : undefined;
 <!doctype html>
 <html lang={lang === 'zh' ? 'zh-CN' : 'en'}>
   <head>
-    <meta charset="utf-8" />
+    <meta charset="utf-8" /><link rel="icon" type="image/svg+xml" href="/mark.svg"/>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title} · RustDesk Console</title>
     <meta name="description" content={description} />

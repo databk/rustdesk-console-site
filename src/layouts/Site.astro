@@ -1,8 +1,17 @@
 ---
 import Layout from './Layout.astro';
-import { Globe, Menu, SunMoon } from 'lucide-react';
+import {
+  Globe,
+  Sun,
+  Moon,
+  ArrowUpRight,
+  ChevronLeft,
+  ChevronRight,
+  ZoomIn,
+  ZoomOut,
+  X,
+} from 'lucide-react';
 import '@/styles/home.css';
-import '@/styles/pages.css';
 interface Props {
   lang: string;
   title: string;
@@ -10,91 +19,210 @@ interface Props {
   section?: string;
 }
 const { lang, title, description, section } = Astro.props;
-const zh = lang === 'zh';
-const t = (cn: string, en: string) => (zh ? cn : en);
-const docs = '/' + lang + '/docs/';
+const zh = lang === 'zh',
+  t = (a: string, b: string) => (zh ? a : b);
+const base = '/' + lang + '/';
 const repo = 'https://github.com/databk/rustdesk-console';
-const links = [
-  ['features', t('功能', 'Features')],
-  ['docs', t('文档', 'Docs')],
-  ['download', t('下载', 'Download')],
-  ['changelog', t('更新日志', 'Changelog')],
-  ['deploy', t('部署向导', 'Deploy')],
-  ['community', t('社区', 'Community')],
+const demo = import.meta.env.PUBLIC_DEMO_URL;
+const guide =
+  'https://github.com/yardbirds0/rustdesk-console/blob/docs/readme-redesign/README' +
+  (zh ? '.zh-CN' : '') +
+  '.md#quick-start';
+const screens = [
+  ['Dashboard', t('仪表盘', 'Dashboard')],
+  ['Devices', t('设备管理', 'Devices')],
+  ['Roles', t('角色管理', 'Roles')],
+  ['Web-Client-Session', t('浏览器远控', 'Browser control')],
+  ['Server-Management', t('服务器管理', 'Server management')],
+  ['Custom-Clients', t('自定义客户端', 'Custom clients')],
+  [zh ? 'File-Transfer-Logs' : 'File%20Transfer%20Logs', t('文件审计', 'File logs')],
 ];
 ---
 
-<Layout lang={lang} title={title} description={description}>
+<Layout {title} {description} {lang}>
   <div class="site">
-    <header>
-      <nav>
-        <a class="brand" href={'/' + lang + '/'}>
-          <span>
-            <img src="/images/header-light.svg" alt="" />
-          </span>
+    <header class="mast">
+      <nav class="wrap" aria-label={t('主导航', 'Main navigation')}>
+        <a class="word" href={base}>
+          <img src="/mark.svg" width="32" height="32" alt="" />
           RustDesk Console
         </a>
-        <div class="links" id="links">
-          {links.map(([path, label]) => (
-            <a
-              href={'/' + lang + '/' + path + '/'}
-              aria-current={section === path ? 'page' : undefined}
-            >
-              {label}
-            </a>
-          ))}
+        <div class="pages">
+          <a href={base} aria-current={!section ? 'page' : undefined}>
+            {t('首页', 'Home')}
+          </a>
+          <a href={base + 'features/'} aria-current={section === 'features' ? 'page' : undefined}>
+            {t('功能', 'Features')}
+          </a>
         </div>
-        <div class="tools">
-          <a id="language" href={(zh ? '/en/' : '/zh/') + (section ? section + '/' : '')}>
+        <div class="utilities">
+          <a
+            class="locale"
+            id="language"
+            lang={zh ? 'en' : 'zh-CN'}
+            href={(zh ? '/en/' : '/zh/') + (section ? section + '/' : '')}
+          >
             <Globe size={16} />
             {zh ? 'EN' : '中文'}
           </a>
-          <button id="theme" aria-label={t('切换主题', 'Switch theme')}>
-            <SunMoon size={19} />
+          <button id="theme" aria-label={t('切换主题', 'Toggle theme')}>
+            <Sun className="for-dark" size={18} />
+            <Moon className="for-light" size={18} />
           </button>
-          <button
-            id="menu"
-            aria-controls="links"
-            aria-expanded="false"
-            aria-label={t('导航', 'Navigation')}
-          >
-            <Menu size={19} />
-          </button>
-          <a class="github" href={repo}>
-            GitHub ↗
+          <a class="git" href={repo} aria-label="GitHub">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 .7a11.6 11.6 0 0 0-3.7 22.6c.6.1.8-.25.8-.56v-2.2c-3.24.7-3.92-1.35-3.92-1.35-.53-1.33-1.29-1.68-1.29-1.68-1.05-.72.08-.71.08-.71 1.16.08 1.78 1.19 1.78 1.19 1.04 1.77 2.72 1.26 3.39.97.1-.75.41-1.26.74-1.55-2.59-.29-5.31-1.29-5.31-5.76 0-1.28.45-2.32 1.19-3.14-.12-.3-.52-1.49.12-3.1 0 0 .98-.31 3.2 1.19a11.25 11.25 0 0 1 5.84 0c2.22-1.5 3.2-1.19 3.2-1.19.64 1.61.24 2.8.12 3.1.74.82 1.19 1.86 1.19 3.14 0 4.48-2.73 5.46-5.32 5.75.42.36.79 1.07.79 2.16v3.18c0 .31.21.67.81.56A11.6 11.6 0 0 0 12 .7Z" />
+            </svg>
+            <span>GitHub</span>
+            <ArrowUpRight size={14} />
           </a>
         </div>
       </nav>
     </header>
     <slot />
-    <footer>
-      RustDesk Console <a href={docs}>{t('文档', 'Docs')}</a>
-      <a href={repo + '/issues'}>{t('反馈', 'Issues')}</a>
-      <a href="https://discord.gg/vrQSJfqpwD">Discord</a>
+    <section class="closing wrap" id="start">
+      <div>
+        <span class="eyebrow">SELF-HOSTED · AGPL-3.0</span>
+        <h2>{t('从第一台设备开始', 'Start with one device')}</h2>
+        <p>
+          {t(
+            '已有 RustDesk 服务端？单独部署 Console 即可。新环境也可以一起安装 ID 和中继服务。',
+            'Keep your existing RustDesk server or install ID and relay services alongside Console.',
+          )}
+        </p>
+      </div>
+      <div class="end-actions">
+        {demo && (
+          <a class="btn" target="_blank" rel="noopener noreferrer" href={demo + '?lang=' + lang}>
+            {t('在线演示', 'Try live demo')}
+            <ArrowUpRight size={17} />
+          </a>
+        )}
+        <a href={guide} class="btn primary">
+          {t('查看安装指南', 'Read installation guide')}
+          <ArrowUpRight size={18} />
+        </a>
+      </div>
+    </section>
+    <footer class="wrap foot">
+      <a class="word" href={base}>
+        <img src="/mark.svg" width="24" height="24" alt="" />
+        RustDesk Console
+      </a>
+      <span>
+        {t(
+          '适用于标准 RustDesk 客户端的自托管平台',
+          'Self-hosted management for standard RustDesk clients',
+        )}
+      </span>
+      <a href={'https://github.com/yardbirds0/rustdesk-console/blob/docs/readme-redesign/LICENSE'}>
+        AGPL-3.0
+      </a>
+      <a href={repo}>GitHub ↗</a>
     </footer>
+    <dialog id="gallery" aria-labelledby="gallery-title">
+      <div class="gallery-head">
+        <h2 id="gallery-title"></h2>
+        <span id="position"></span>
+        <button class="zoom" aria-label={t('放大截图', 'Zoom screenshot')} aria-pressed="false">
+          <ZoomIn size={19} />
+          <ZoomOut size={19} />
+        </button>
+        <button class="close" aria-label={t('关闭', 'Close')}>
+          <X size={20} />
+        </button>
+      </div>
+      <div class="gallery-view">
+        <img alt="" />
+      </div>
+      <div class="gallery-nav">
+        <button class="prev" aria-label={t('上一张', 'Previous')}>
+          <ChevronLeft />
+        </button>
+        {screens.map(([key, label], i) => (
+          <button
+            data-gallery-index={i}
+            data-src={'/images/' + key + (zh ? '-zh' : '') + '.png'}
+            aria-label={label}
+          >
+            {label}
+          </button>
+        ))}
+        <button class="next" aria-label={t('下一张', 'Next')}>
+          <ChevronRight />
+        </button>
+      </div>
+    </dialog>
   </div>
   <script>
     document.addEventListener('astro:page-load', () => {
-      const site = document.querySelector('.site');
-      if (!site) return;
-      const menu = site.querySelector<HTMLButtonElement>('#menu')!;
-      menu.onclick = () =>
-        menu.setAttribute(
-          'aria-expanded',
-          String(site!.querySelector('#links')!.classList.toggle('open')),
-        );
-      site.querySelectorAll('#links a').forEach((a) =>
-        a.addEventListener('click', () => {
-          site!.querySelector('#links')!.classList.remove('open');
-          menu.setAttribute('aria-expanded', 'false');
-        }),
-      );
-
-      site.querySelector<HTMLButtonElement>('#theme')!.onclick = () => {
-        const dark = document.documentElement.classList.toggle('dark');
+      const box = document.querySelector<HTMLDialogElement>('#gallery');
+      if (!box) return;
+      const html = document.documentElement;
+      document.querySelector<HTMLButtonElement>('#theme')!.onclick = () => {
+        const dark = html.classList.toggle('dark');
         localStorage.setItem('theme', dark ? 'dark' : 'light');
-        document.dispatchEvent(new Event('site:theme'));
       };
+      const image = box.querySelector('img')!;
+      const buttons = Array.from(box.querySelectorAll<HTMLButtonElement>('[data-gallery-index]'));
+      const view = image.parentElement!;
+      const zoom = box.querySelector<HTMLButtonElement>('.zoom')!;
+      function scale(on: boolean, x = 0.5, y = 0.5) {
+        zoom.setAttribute('aria-pressed', String(on));
+        view.classList.toggle('zoomed', on);
+        view.scrollTo(
+          on ? x * image.width - view.clientWidth / 2 : 0,
+          on ? y * image.height - view.clientHeight / 2 : 0,
+        );
+      }
+      zoom.onclick = () => scale(!view.classList.contains('zoomed'));
+      image.onclick = (e) =>
+        scale(
+          !view.classList.contains('zoomed'),
+          e.offsetX / image.width,
+          e.offsetY / image.height,
+        );
+      let idx = 0;
+      function show(n: number) {
+        idx = (n + buttons.length) % buttons.length;
+        const item = buttons[idx];
+        scale(false);
+        image.src = item.dataset.src!;
+        image.alt = item.textContent!.trim();
+        box!.querySelector('h2')!.textContent = image.alt;
+        box!.querySelector('#position')!.textContent = idx + 1 + ' / ' + buttons.length;
+        buttons.forEach((b) => b.setAttribute('aria-pressed', String(b === item)));
+      }
+      buttons.forEach((b, i) => (b.onclick = () => show(i)));
+      document.querySelectorAll<HTMLButtonElement>('[data-gallery]').forEach(
+        (b) =>
+          (b.onclick = () => {
+            show(Number(b.dataset.gallery));
+            box.showModal();
+          }),
+      );
+      box.querySelector<HTMLButtonElement>('.prev')!.onclick = () => show(idx - 1);
+      box.querySelector<HTMLButtonElement>('.next')!.onclick = () => show(idx + 1);
+      box.querySelector<HTMLButtonElement>('.close')!.onclick = () => box.close();
+      box.onkeydown = (e) => {
+        if (e.key === 'ArrowRight') show(idx + 1);
+        if (e.key === 'ArrowLeft') show(idx - 1);
+      };
+      box.onclick = (e) => {
+        if (e.target === box) box.close();
+      };
+      const observer = new IntersectionObserver(
+        (items) =>
+          items.forEach((it) => {
+            if (it.isIntersecting) {
+              it.target.classList.add('visible');
+              observer.unobserve(it.target);
+            }
+          }),
+        { rootMargin: '0px 0px -4%' },
+      );
+      document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+      document.addEventListener('astro:before-swap', () => observer.disconnect(), { once: true });
     });
   </script>
 </Layout>

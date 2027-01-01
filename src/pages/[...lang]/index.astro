@@ -1,183 +1,247 @@
 ---
 import Site from '@/layouts/Site.astro';
-import releases from '@/data/releases.json';
-import { ArrowRight, MonitorPlay, ChevronRight, Box, Users, Network, X } from 'lucide-react';
-
+import Overview from '@/components/Overview.astro';
+import Streams from '@/components/Streams.astro';
+import {
+  ArrowRight,
+  ArrowUpRight,
+  ChevronRight,
+  Play,
+  Server,
+  LockKeyhole,
+  MonitorCheck,
+  Plus,
+  Check,
+  Laptop,
+  Monitor,
+  Smartphone,
+  ShieldCheck,
+} from 'lucide-react';
 export const prerender = true;
 export const getStaticPaths = () => ['zh', 'en'].map((lang) => ({ params: { lang } }));
-const lang = Astro.params.lang;
-const zh = lang === 'zh';
-const t = (cn: string, en: string) => (zh ? cn : en);
+const lang = Astro.params.lang!,
+  zh = lang === 'zh';
+const t = (a: string, b: string) => (zh ? a : b);
 const title = t('让 RustDesk 管理更简单', 'RustDesk Management, Simplified.');
 const description = t(
-  '开源、自托管的 RustDesk 集中管理平台。统一管理设备、用户、权限与远程连接。',
-  'An open-source, self-hosted management platform for RustDesk. Manage devices, users, permissions, and remote connections in one place.',
+  '自托管设备与权限管理平台，支持浏览器远控。团队可以继续使用标准 RustDesk 客户端。',
+  'Manage devices, delegate access and start support sessions on your own server. Keep the RustDesk clients your team already uses.',
 );
-const suffix = zh ? '-zh.png' : '.png';
-const panels = [
-  ['Dashboard', t('仪表盘', 'Dashboard')],
-  ['Devices', t('设备管理', 'Devices')],
-  ['Roles', t('角色权限', 'Roles')],
-  ['Server-Management', t('服务器管理', 'Servers')],
+const feature = '/' + lang + '/features/';
+const demo = import.meta.env.PUBLIC_DEMO_URL;
+const guide =
+  'https://github.com/yardbirds0/rustdesk-console/blob/docs/readme-redesign/README' +
+  (zh ? '.zh-CN' : '') +
+  '.md#quick-start';
+const faq = [
+  [
+    t('需要重新安装客户端吗？', 'Do I need to reinstall RustDesk?'),
+    t(
+      '可以沿用标准客户端。将 ID 服务器指向你的 hbbs，API 服务器指向 Console。客户端上报心跳后，管理员就能在设备列表中核对设备 ID。',
+      'Keep the standard client. Point the ID server at your hbbs and the API server at Console. Verify the device ID in the device list after its next heartbeat.',
+    ),
+  ],
+  [
+    t('已经有 RustDesk 服务端，能直接接入吗？', 'Can I use my current RustDesk server?'),
+    t(
+      '可以单独部署 Console，继续使用已有的 hbbs 和 hbbr。集中管理中继节点、查看服务端实时日志等功能需要配套服务端提供的 /v1 接口。',
+      'Install Console separately and keep your hbbs and hbbr. Centralized relay management and server logs require the companion server’s /v1 API.',
+    ),
+  ],
+  [
+    t('谁可以使用浏览器远控？', 'Who can connect from a browser?'),
+    t(
+      '管理员需要先启用网页客户端并配置网关。普通用户只能在授权范围内发起连接，文件传输和摄像头访问还需要分别授权。',
+      'An administrator enables the web client and configures the gateway. Regular users can connect within their assigned scope. Transfers and camera access require separate permissions.',
+    ),
+  ],
+  [
+    t('评估时应该怎样部署？', 'How should I evaluate Console?'),
+    t(
+      '建议在独立测试环境使用 Docker Compose，先接入一台测试设备。用普通账号检查可见设备和连接权限，确认符合预期后再逐步接入团队设备。',
+      'Start with Docker Compose in a separate test environment. Connect one test device and verify visibility and connection rights using a regular account before rolling out to the team.',
+    ),
+  ],
 ];
-const features = [
-  [
-    Box,
-    t('集中管理设备', 'Organize devices'),
-    t(
-      '按部门整理设备，查看在线状态，快速找到需要支持的电脑。',
-      'Group devices by department, check availability and find the computer that needs support.',
-    ),
-  ],
-  [
-    Users,
-    t('按职责分配权限', 'Delegate access'),
-    t(
-      '用角色和设备组划分管理范围，分别授权远控、文件传输和摄像头访问。',
-      'Scope roles to device groups and grant separate permissions for desktop, files and cameras.',
-    ),
-  ],
-  [
-    Network,
-    t('管理中继节点', 'Manage relays'),
-    t(
-      '接入配套服务端后，在控制台查看节点状态、活动会话与日志。',
-      'Connect the companion server to inspect relay status, active sessions and logs.',
-    ),
-  ],
-] as const;
 ---
 
-<Site lang={lang!} title={title} description={description}>
+<Site {lang} {title} {description}>
   <main>
     <section class="hero">
-      <a class="badge" href={'/' + lang + '/download/'}>
-        <i></i>
-        {t('开源 · 自托管', 'Open source · Self-hosted')} <b>Console {releases.backend.tag}</b>
-        <ChevronRight size={14} />
-      </a>
-      <h1>
-        {zh ? '让 RustDesk ' : 'RustDesk Management,'}
-        <em>{zh ? '管理更简单' : ' Simplified.'}</em>
-      </h1>
-      <p>{description}</p>
-      <div class="actions">
-        <a class="primary" href={'/' + lang + '/deploy/'}>
-          {t('快速部署', 'Deploy now')}
-          <ArrowRight size={18} />
-        </a>
-        <button id="preview">
-          <MonitorPlay size={19} />
-          {t('产品预览', 'Product tour')}
-        </button>
-      </div>
-      <div class="screen">
-        <div class="tabs">
-          {panels.map(([file, label], index) => (
-            <button data-src={'/images/' + file + suffix} aria-pressed={index === 0}>
-              {label}
-            </button>
-          ))}
+      <Streams />
+      <div class="wrap">
+        <div class="hero-copy">
+          <a
+            class="tag"
+            href="https://github.com/yardbirds0/rustdesk-console/blob/docs/readme-redesign/LICENSE"
+          >
+            <i />
+            {t('开源 · 自托管', 'Open source · Self-hosted')}
+            <span />
+            AGPL-3.0 <ChevronRight size={14} />
+          </a>
+          <h1>
+            {zh ? '让 RustDesk ' : 'RustDesk Management,'}
+            <em>{zh ? '管理更简单' : ' Simplified.'}</em>
+          </h1>
+          <p>
+            {zh ? (
+              <>
+                <span>在自己的服务器上统一管理设备和权限。</span>
+                <span>从浏览器发起协助，兼容标准 RustDesk 客户端。</span>
+              </>
+            ) : (
+              description
+            )}
+          </p>
+          <div class="actions">
+            <a class="btn primary" href={guide}>
+              {t('开始部署', 'Get started')}
+              <ArrowUpRight size={18} />
+            </a>
+            {demo ? (
+              <a
+                class="btn"
+                target="_blank"
+                rel="noopener noreferrer"
+                href={demo + '?lang=' + lang}
+              >
+                <Play size={15} fill="currentColor" />
+                {t('在线演示', 'Try live demo')}
+              </a>
+            ) : (
+              <button class="btn" data-gallery="0">
+                <Play size={15} fill="currentColor" />
+                {t('浏览产品', 'Product tour')}
+              </button>
+            )}
+          </div>
         </div>
-        <img
-          id="product"
-          width="2520"
-          height="1418"
-          fetchpriority="high"
-          alt={panels[0][1]}
-          src={'/images/Dashboard' + suffix}
-        />
+        <Overview {lang} />
       </div>
     </section>
-    <section class="features" id="features">
-      <h2>{t('从设备接入到日常运维', 'From onboarding to daily operations')}</h2>
+    <ul class="trust wrap">
+      {(
+        [
+          [Server, t('数据自托管', 'Self-hosted data')],
+          [MonitorCheck, t('兼容标准客户端', 'Standard clients')],
+          [LockKeyhole, t('按设备组授权', 'Group-level access')],
+        ] as const
+      ).map(([Icon, label]) => (
+        <li>
+          <Icon size={20} />
+          {label}
+        </li>
+      ))}
+    </ul>
+    <section class="wrap chapter reveal">
+      <div class="kicker">{t('团队远程支持', 'Remote support')}</div>
+      <h2>
+        {t('一次协助，从找到设备到核对记录', 'From finding the device to reviewing the session')}
+      </h2>
+      <div class="journey">
+        <a href={feature + '#devices'}>
+          <div class="art devices">
+            {(
+              [
+                [Laptop, 'Design-Mac'],
+                [Monitor, 'Office-PC'],
+                [Smartphone, 'Field-01'],
+              ] as const
+            ).map(([Icon, name]) => (
+              <span>
+                <Icon size={18} />
+                {name}
+                <i />
+              </span>
+            ))}
+          </div>
+          <h3>
+            {t('找到要协助的设备', 'Find the right device')}
+            <ArrowRight />
+          </h3>
+          <p>
+            {t(
+              '按部门或地点分组，查看设备在线状态。遇到同名电脑时，用设备 ID 确认目标。',
+              'Group devices by department or location. Check online status and verify the device ID before connecting.',
+            )}
+          </p>
+        </a>
+        <a href={feature + '#access'}>
+          <div class="art scope">
+            <span>
+              <ShieldCheck size={34} />
+            </span>
+            <div>
+              {[
+                t('查看设备', 'View devices'),
+                t('远程桌面', 'Remote desktop'),
+                t('传输文件', 'Transfer files'),
+              ].map((name, i) => (
+                <div>
+                  {name}
+                  <i class:list={{ off: i === 2 }} />
+                </div>
+              ))}
+            </div>
+          </div>
+          <h3>
+            {t('只开放必要的权限', 'Limit access to the task')}
+            <ArrowRight />
+          </h3>
+          <p>
+            {t(
+              '让支持人员连接指定部门的电脑，同时保留文件传输限制。',
+              'Allow support staff to connect to one department’s PCs while keeping file transfers disabled.',
+            )}
+          </p>
+        </a>
+        <a href={feature + '#audit'}>
+          <div class="art history">
+            {[
+              t('连接授权', 'Authorized'),
+              t('会话开始', 'Connected'),
+              t('会话结束', 'Disconnected'),
+            ].map((item, i) => (
+              <span>
+                <Check size={14} />
+                {item}
+                <time>{['09:41', '09:42', '09:56'][i]}</time>
+              </span>
+            ))}
+          </div>
+          <h3>
+            {t('回看连接与操作', 'Review the session')}
+            <ArrowRight />
+          </h3>
+          <p>
+            {t(
+              '从设备和时间入手，核对远程连接、文件传输与控制台操作记录。',
+              'Trace remote connections, file transfers and administrative actions by device and time.',
+            )}
+          </p>
+        </a>
+      </div>
+      <a class="more" href={feature}>
+        {t('探索全部功能', 'Explore features')} <ChevronRight size={16} />
+      </a>
+    </section>
+    <section class="faq wrap reveal">
       <div>
-        {features.map(([Icon, name, detail]) => (
-          <article>
-            <Icon size={26} />
-            <h3>{name}</h3>
-            <p>{detail}</p>
-          </article>
+        <div class="kicker">FAQ</div>
+        <h2>{t('部署前，先了解这些', 'Before you deploy')}</h2>
+      </div>
+      <div>
+        {faq.map(([q, a]) => (
+          <details name="faq">
+            <summary>
+              {q}
+              <Plus size={19} />
+            </summary>
+            <p>{a}</p>
+          </details>
         ))}
       </div>
     </section>
-    <section id="faq">
-      <h2>{t('常见问题', 'Frequently asked questions')}</h2>
-      {[
-        [
-          t('需要更换现有的 RustDesk 客户端吗？', 'Do I need a different RustDesk client?'),
-          t(
-            '可以继续使用标准客户端，在网络设置中填写 ID 服务器和 Console API 地址。',
-            'Keep the standard client. Configure the ID server and Console API address in network settings.',
-          ),
-        ],
-        [
-          t('已有 hbbs 和 hbbr，可以只安装控制台吗？', 'Can I keep my existing hbbs and hbbr?'),
-          t(
-            '可以。集中管理中继节点需要配套服务端提供的 /v1 管理接口。',
-            'Yes. Centralized relay management requires the /v1 API of the companion server.',
-          ),
-        ],
-        [
-          t('浏览器远控需要额外配置吗？', 'Is browser access enabled by default?'),
-          t(
-            '需要。管理员须先在 Web 客户端设置中配置网关并为对应角色授权。',
-            'No. Configure the gateway in Web Client settings and grant access to the appropriate roles.',
-          ),
-        ],
-      ].map(([q, a]) => (
-        <details>
-          <summary>{q}</summary>
-          <p>{a}</p>
-        </details>
-      ))}
-    </section>
   </main>
-  <dialog aria-label={t('产品预览', 'Product tour')}>
-    <form method="dialog">
-      <button aria-label={t('关闭', 'Close')}>
-        <X />
-      </button>
-    </form>
-    <img alt="" />
-  </dialog>
-
-  <script>
-    document.addEventListener('astro:page-load', () => {
-      const site = document.querySelector('.site:has(#product)');
-      if (!site) return;
-      const product = site.querySelector<HTMLImageElement>('#product')!;
-      const dialog = site.querySelector('dialog')!;
-      const tabs = site.querySelectorAll<HTMLButtonElement>('[data-src]');
-      function sync() {
-        const tab = site!.querySelector<HTMLButtonElement>('[aria-pressed=true]')!;
-        product.src = tab.dataset.src!.replace(
-          '/Dashboard',
-          document.documentElement.classList.contains('dark') ? '/Dashboard-Dark' : '/Dashboard',
-        );
-        product.alt = tab.innerText;
-      }
-      tabs.forEach(
-        (tab) =>
-          (tab.onclick = () => {
-            tabs.forEach((t) => t.setAttribute('aria-pressed', String(tab === t)));
-            sync();
-          }),
-      );
-      site.querySelector<HTMLButtonElement>('#preview')!.onclick = () => {
-        const img = dialog.querySelector('img')!;
-        img.src = product.src;
-        img.alt = product.alt;
-        dialog.showModal();
-      };
-
-      document.addEventListener('site:theme', sync);
-      document.addEventListener(
-        'astro:before-swap',
-        () => document.removeEventListener('site:theme', sync),
-        { once: true },
-      );
-      sync();
-    });
-  </script>
 </Site>

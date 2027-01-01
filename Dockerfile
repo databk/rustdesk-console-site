@@ -6,6 +6,7 @@ COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
 RUN pnpm install --frozen-lockfile
 COPY . .
 ARG SITE_URL
+ARG PUBLIC_DEMO_URL
 RUN pnpm build
 FROM node:24-alpine
 WORKDIR /app

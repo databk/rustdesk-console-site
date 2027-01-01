@@ -1,0 +1,117 @@
+---
+import '@/styles/pages.css';
+import Site from '@/layouts/Site.astro';
+import Releases from '@/components/Releases.astro';
+import Wizard from '@/components/Wizard';
+import releases from '@/data/releases.json';
+import { ArrowUpRight, MessagesSquare, CodeXml, Bug, BookOpen } from 'lucide-react';
+export const prerender = true;
+export function getStaticPaths() {
+  return ['zh', 'en'].flatMap((lang) =>
+    ['download', 'changelog', 'deploy', 'community'].map((section) => ({
+      params: { lang, section },
+    })),
+  );
+}
+const { lang, section } = Astro.params as { lang: string; section: string };
+const zh = lang === 'zh',
+  t = (cn: string, en: string) => (zh ? cn : en);
+
+const repo = 'https://github.com/databk/rustdesk-console';
+const pages: Record<string, string[]> = {
+  download: [
+    t('下载中心', 'Downloads'),
+    t(
+      '选择适合运行主机的安装包，或使用 Docker Compose 部署控制台。',
+      'Choose a package for the host system or deploy with Docker Compose.',
+    ),
+  ],
+  changelog: [
+    t('更新日志', 'Changelog'),
+    t(
+      '按发布时间查看 Console 和 Web UI 的稳定版本。以下摘录保留原文。',
+      'Stable Console and Web UI releases, with excerpts from the original release notes.',
+    ),
+  ],
+  deploy: [
+    t('部署向导', 'Deployment wizard'),
+    t(
+      '选择环境并生成配置。密钥只在当前浏览器内生成，请妥善保存下载的文件。',
+      'Choose your environment. Secrets are generated locally in your browser. Keep downloaded files private.',
+    ),
+  ],
+  community: [
+    t('参与开源社区', 'Join the community'),
+    t(
+      '分享使用经验、提交问题，或参与产品和文档的开发。',
+      'Share your experience, report issues or contribute code and documentation.',
+    ),
+  ],
+};
+const [title, description] = pages[section];
+const community = [
+  [
+    MessagesSquare,
+    'Discord',
+    t('交流部署和使用经验', 'Discuss deployments and workflows'),
+    'https://discord.gg/vrQSJfqpwD',
+  ],
+  [
+    Bug,
+    t('报告问题', 'Report a problem'),
+    t(
+      '提供版本和复现步骤，先移除密码和令牌。',
+      'Include versions and steps to reproduce. Remove passwords and tokens.',
+    ),
+    repo + '/issues',
+  ],
+  [CodeXml, 'Console', t('控制台后端与部署工具', 'Backend and deployment tools'), repo],
+  [CodeXml, 'Web UI', t('参与管理界面开发', 'Contribute to the web interface'), repo + '-web'],
+  [
+    BookOpen,
+    t('完善文档', 'Improve the docs'),
+    t('修订教程或补充翻译', 'Edit guides and translations'),
+    repo + '-site',
+  ],
+  [
+    CodeXml,
+    'RustDesk Server',
+    t('查看配套服务端项目', 'Explore the companion server'),
+    'https://github.com/databk/rustdesk-server',
+  ],
+] as const;
+---
+
+<Site {lang} {title} {description} {section}>
+  <main class="page">
+    <div class="intro">
+      <span>RustDesk Console / {section}</span>
+      <h1>{title}</h1>
+      <p>{description}</p>
+    </div>
+    {section === 'community' && (
+      <div class="cards">
+        {community.map(([Icon, label, copy, url]) => (
+          <a class="panel" href={url}>
+            <Icon />
+            <h2>
+              {label}
+              <ArrowUpRight size={18} />
+            </h2>
+            <p>{copy}</p>
+          </a>
+        ))}
+      </div>
+    )}
+    {(section === 'download' || section === 'changelog') && (
+      <Releases {lang} log={section === 'changelog'} />
+    )}
+    {section === 'deploy' && (
+      <Wizard
+        client:load
+        {lang}
+        pair={releases.pair ? [releases.backend.tag, releases.web.tag] : null}
+      />
+    )}
+  </main>
+</Site>

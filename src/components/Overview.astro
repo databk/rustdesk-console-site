@@ -1,0 +1,150 @@
+---
+import {
+  LayoutDashboard,
+  Monitor,
+  Users,
+  ShieldCheck,
+  Server,
+  Expand,
+  FolderSync,
+  ArrowRightLeft,
+  Globe,
+  BookOpen,
+  ClipboardList,
+} from 'lucide-react';
+const { lang } = Astro.props;
+const t = (a: string, b: string) => (lang === 'zh' ? a : b);
+const nav = [
+  [LayoutDashboard, t('仪表盘', 'Dashboard'), 0],
+  [Monitor, t('设备管理', 'Devices'), 1],
+  [ShieldCheck, t('角色管理', 'Roles'), 2],
+  [Globe, t('网页远控', 'Web client'), 3],
+  [Server, t('服务器管理', 'Servers'), 4],
+] as const;
+const stats = [
+  [Monitor, t('在线设备', 'Online devices'), '128', '#1476fd', 86],
+  [Users, t('用户总数', 'Users'), '36', '#6657ed', 64],
+  [ArrowRightLeft, t('今日连接', 'Connections'), '284', '#009f99', 93],
+  [FolderSync, t('文件传输', 'Transfers'), '62', '#ef9225', 76],
+] as const;
+const curves = [
+  'M0 140 C35 128 34 107 70 112 S110 147 144 102 S182 27 220 68 S251 129 293 99 S331 43 362 57 S393 94 434 75 S474 6 518 34 S554 58 600 19',
+  'M0 129 Q28 117 53 137 T116 90 T171 97 T233 96 T295 71 T352 82 T419 76 T492 39 T535 50 T600 22',
+  'M0 151 Q32 91 72 115 T139 88 T215 127 T270 70 T338 82 T408 56 T466 62 T522 40 T600 12',
+];
+---
+
+<div class="glass">
+  <div class="console" aria-label={t('控制台交互示意图', 'Interactive console illustration')}>
+    <aside>
+      <div class="app-brand">
+        <img src="/mark.svg" width="23" height="23" alt="" />
+        Console
+      </div>
+      {nav.map(([Icon, name, id]) => (
+        <button data-gallery={id} aria-label={name}>
+          <Icon size={16} />
+          <span>{name}</span>
+        </button>
+      ))}
+    </aside>
+    <div class="workspace">
+      <div class="appbar">
+        <b>{t('仪表盘', 'Dashboard')}</b>
+        <span class="sample">{t('示例数据', 'Sample data')}</span>
+        <button data-gallery="0">
+          <Expand size={15} />
+          {t('查看实际界面', 'Actual screenshots')}
+        </button>
+      </div>
+      <div class="desk">
+        <div class="stats">
+          {stats.map(([Icon, label, value, hue, amount]) => (
+            <div style={'--accent:' + hue + ';--value:' + amount + '%'}>
+              <span>
+                <Icon size={16} />
+                {label}
+              </span>
+              <strong>{value}</strong>
+              <i />
+            </div>
+          ))}
+        </div>
+        <div class="charts">
+          <div class="graph">
+            <div class="row">
+              <b>{t('连接趋势', 'Connections')}</b>
+              <div>
+                {[7, 30, 90].map((d, i) => (
+                  <button data-range={i} aria-pressed={i === 0}>
+                    {d}
+                    {t(' 天', 'd')}
+                  </button>
+                ))}
+              </div>
+            </div>
+            <svg aria-hidden="true" viewBox="0 0 600 170" preserveAspectRatio="none">
+              <defs>
+                <linearGradient id="area" x1="0" x2="0" y1="0" y2="1">
+                  <stop stop-color="#278aff" stop-opacity=".29" />
+                  <stop offset="1" stop-color="#278aff" stop-opacity="0" />
+                </linearGradient>
+              </defs>
+              {[20, 65, 110, 155].map((y) => (
+                <path
+                  d={'M0 ' + y + 'h600'}
+                  stroke="currentColor"
+                  opacity=".11"
+                  stroke-dasharray="4 5"
+                />
+              ))}
+              {curves.map((line, i) => (
+                <g class:list={['curve', { chosen: !i }]}>
+                  <path fill="url(#area)" d={line + ' V170 H0Z'} />
+                  <path
+                    d={line}
+                    fill="none"
+                    stroke="#187bff"
+                    stroke-width="3"
+                    vector-effect="non-scaling-stroke"
+                  />
+                </g>
+              ))}
+            </svg>
+          </div>
+          <div class="health">
+            <b>{t('资源概览', 'Resources')}</b>
+            {(
+              [
+                [BookOpen, t('地址簿', 'Address books'), 12],
+                [ShieldCheck, t('角色', 'Roles'), 8],
+                [Server, t('设备组', 'Device groups'), 16],
+                [ClipboardList, t('策略', 'Policies'), 6],
+              ] as const
+            ).map(([Icon, label, n]) => (
+              <div>
+                <Icon size={15} />
+                {label}
+                <b>{n}</b>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+  document.addEventListener('astro:page-load', () => {
+    const ranges = document.querySelectorAll<HTMLButtonElement>('[data-range]');
+    ranges.forEach(
+      (r, i) =>
+        (r.onclick = () => {
+          ranges.forEach((b) => b.setAttribute('aria-pressed', String(r === b)));
+          document
+            .querySelectorAll('.curve')
+            .forEach((g, k) => g.classList.toggle('chosen', i === k));
+        }),
+    );
+  });
+</script>

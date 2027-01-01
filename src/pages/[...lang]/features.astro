@@ -1,0 +1,339 @@
+---
+import Site from '@/layouts/Site.astro';
+import {
+  Monitor,
+  Laptop,
+  Tablet,
+  Server,
+  ShieldCheck,
+  Check,
+  ArrowRight,
+  Expand,
+  KeyRound,
+  FolderSync,
+  BookOpen,
+  Package,
+  Globe,
+} from 'lucide-react';
+export const prerender = true;
+export const getStaticPaths = () => ['zh', 'en'].map((lang) => ({ params: { lang } }));
+const lang = Astro.params.lang!,
+  zh = lang === 'zh';
+const t = (a: string, b: string) => (zh ? a : b);
+const title = t('功能概览', 'Features');
+const description = t(
+  '把设备、成员和访问权限放在一起管理。每次远程协助，都有明确的访问范围和可查的操作记录。',
+  'Manage devices, people and access together. Define who can connect and review what happened after each session.',
+);
+const flows = [
+  [
+    'devices',
+    t('设备管理', 'Devices'),
+    t('上百台设备，也能快速定位', 'Find a device in a busy fleet'),
+    t(
+      '支持请求里只有一台电脑的 ID？在设备列表中查找目标，确认在线状态，再核对它所属的设备组。',
+      'Start with the ID from a support request. Find the machine, check availability and verify its device group.',
+    ),
+    [
+      t(
+        '按部门或地点分组，批量调整设备',
+        'Group devices by team or location and manage them in bulk',
+      ),
+      t('恢复误删记录，等待设备重新上报', 'Restore deleted records on the next heartbeat'),
+      t(
+        '区分 UUID 相同、数字 ID 不同的克隆终端',
+        'Distinguish cloned machines with a shared UUID and different IDs',
+      ),
+    ],
+    'Devices',
+    1,
+  ],
+  [
+    'access',
+    t('权限控制', 'Access'),
+    t('按团队分配，按角色授权', 'Give each team a defined scope'),
+    t(
+      '比如让一线支持人员只能连接门店电脑。把目标设备归入一个组，在角色中限定范围，单独设置远控和文件权限。',
+      'Let first-line technicians connect only to store PCs. Put those devices in a group and scope a role to it. Grant desktop and file permissions separately.',
+    ),
+    [
+      t('用户组管理成员，设备组划分资源', 'Organize people and devices in separate groups'),
+      t('按角色配置全局或设备组权限', 'Assign global or group-specific permissions'),
+      t('用普通成员账号验证实际访问范围', 'Verify effective access with a regular account'),
+    ],
+    'Roles',
+    2,
+  ],
+  [
+    'remote',
+    t('网页远控', 'Browser control'),
+    t('在浏览器里开始协助', 'Start support in a browser'),
+    t(
+      '管理员配置网关后，获授权的成员可以从设备列表发起网页远控。支持人员无需在当前电脑上安装额外的控制端。',
+      'Once an admin sets up the gateway, authorized staff can start a session from the device list without installing another viewer on their workstation.',
+    ),
+    [
+      t('桌面、文件和摄像头分别授权', 'Separate permissions for desktop, files and camera'),
+      t(
+        '符合条件的桌面会话可选用 WebRTC 直连',
+        'Optional direct WebRTC for eligible desktop sessions',
+      ),
+      t('文件传输和摄像头会话通过中继', 'File transfers and camera sessions use the relay'),
+    ],
+    'Web-Client-Session',
+    3,
+  ],
+  [
+    'audit',
+    t('审计追踪', 'Audit'),
+    t('每次协助，都有记录可查', 'Trace activity after a session'),
+    t(
+      '当同事询问某次支持操作时，先按时间核对连接，再查看同一时段的文件传输和管理记录。',
+      'Look up a connection by time, then compare transfers and administrative events from the same window.',
+    ),
+    [
+      t(
+        '连接、文件、安全告警与管理操作分类查看',
+        'Review connections, files, alerts and admin actions',
+      ),
+      t('通过请求 ID 关联控制台事件', 'Correlate Console events by request ID'),
+      t('导出文件审计记录并设置日志留存天数', 'Export file logs and configure audit retention'),
+    ],
+    'File-Transfer-Logs',
+    6,
+  ],
+  [
+    'servers',
+    t('服务端管理', 'Servers'),
+    t('在一处查看中继节点', 'See your relay network in one place'),
+    t(
+      '接入配套服务端后，在 Console 中查看各节点、活动会话和实时日志。原版开源 hbbs 和 hbbr 缺少这项管理接口。',
+      'Connect the companion server to view nodes, active sessions and live logs. The standard open-source hbbs and hbbr lack the required management API.',
+    ),
+    [
+      t('多中继节点自动注册', 'Automatic registration of relay nodes'),
+      t('管理活动会话与黑名单同步', 'Manage active sessions and synchronize blocklists'),
+      t('比对节点注册状态和控制台心跳', 'Compare server registrations with Console heartbeats'),
+    ],
+    'Server-Management',
+    4,
+  ],
+] as const;
+const more = [
+  [
+    KeyRound,
+    t('企业身份接入', 'Identity providers'),
+    t(
+      '接入 OIDC 单点登录或 LDAP / Active Directory，沿用团队现有的身份体系。',
+      'Connect OIDC, LDAP or Active Directory to use your existing identity provider.',
+    ),
+  ],
+  [
+    ShieldCheck,
+    t('多因素认证', 'Multi-factor authentication'),
+    t(
+      '支持 Passkey、TOTP 和邮件验证，成员可按需调整验证顺序。',
+      'Use passkeys, TOTP and email verification in a preferred order.',
+    ),
+  ],
+  [
+    BookOpen,
+    t('共享地址簿', 'Shared address books'),
+    t(
+      '把常用联系人共享给指定成员或用户组，设备访问仍受角色权限约束。',
+      'Share contacts with users or groups while preserving role restrictions.',
+    ),
+  ],
+  [
+    FolderSync,
+    t('集中下发策略', 'Policies'),
+    t(
+      '向设备、用户或用户组分配策略，离线终端在下次心跳时接收变更。',
+      'Assign policies to devices, users or groups. Offline devices update on their next heartbeat.',
+    ),
+  ],
+  [
+    Package,
+    t('定制客户端', 'Client builds'),
+    t(
+      '通过 GitHub Actions 构建带有团队名称、标志与预设连接配置的客户端。',
+      'Use GitHub Actions to build branded clients with preset connection settings.',
+    ),
+  ],
+  [
+    Globe,
+    t('灵活部署', 'Flexible hosting'),
+    t(
+      '使用 Docker Compose 或系统安装包。数据库可选 SQLite、MySQL 或 MariaDB。',
+      'Use Compose or a system package with SQLite, MySQL or MariaDB.',
+    ),
+  ],
+] as const;
+---
+
+<Site {lang} {title} {description} section="features">
+  <main>
+    <section class="feature-top">
+      <div class="wrap">
+        <div>
+          <div class="kicker">{t('功能概览', 'Platform features')}</div>
+          <h1>
+            {t('从接入设备，', 'One console for')}
+            <br />
+            <em>{t('到远程协助', 'remote support')}</em>
+          </h1>
+          <p>{description}</p>
+          <a class="btn primary" href="#devices">
+            {t('查看核心功能', 'Explore tools')}
+            <ArrowRight size={18} />
+          </a>
+        </div>
+        <div class="topology" aria-hidden="true">
+          <svg viewBox="0 0 600 400" fill="none">
+            <defs>
+              <linearGradient id="route">
+                <stop stop-color="#36a6ff" />
+                <stop offset="1" stop-color="#5474ff" />
+              </linearGradient>
+            </defs>
+            {[0, 1, 2, 3].map((i) => (
+              <g
+                transform={
+                  'translate(' +
+                  (i % 2 ? 600 : 0) +
+                  ',' +
+                  (i > 1 ? 400 : 0) +
+                  ') scale(' +
+                  (i % 2 ? -1 : 1) +
+                  ',' +
+                  (i > 1 ? -1 : 1) +
+                  ')'
+                }
+              >
+                <path
+                  d="M106 84 L161 84 Q184 84 184 107 V174 Q184 200 210 200 H300"
+                  stroke="url(#route)"
+                  stroke-width="1.8"
+                  opacity=".45"
+                />
+                <path
+                  class="trace"
+                  style={'animation-delay:-' + i * 1.3 + 's'}
+                  d="M106 84 L161 84 Q184 84 184 107 V174 Q184 200 210 200 H300"
+                  stroke="url(#route)"
+                  stroke-linecap="round"
+                  stroke-width="3"
+                  pathLength="100"
+                />
+              </g>
+            ))}
+          </svg>
+          <div class="core">
+            <img width="64" height="64" src="/mark.svg" alt="" />
+          </div>
+          {(
+            [
+              [Monitor, 'Windows'],
+              [Laptop, 'macOS'],
+              [Tablet, 'Android'],
+              [Server, 'Linux'],
+            ] as const
+          ).map(([Icon, label]) => (
+            <span>
+              <Icon size={26} />
+              {label}
+            </span>
+          ))}
+        </div>
+      </div>
+    </section>
+    <nav class="anchorbar" aria-label={t('功能分类', 'Feature categories')}>
+      <div class="wrap">
+        {flows.map(([id, name]) => (
+          <a href={'#' + id}>{name}</a>
+        ))}
+      </div>
+    </nav>
+    <div class="wrap">
+      {flows.map(([id, name, headline, body, points, screen, number], i) => (
+        <section class="flow reveal" id={id}>
+          <div>
+            <div class="kicker">
+              0{i + 1} / {name}
+            </div>
+            <h2>{zh ? headline.split(/(?<=，)/).map((part) => <span>{part}</span>) : headline}</h2>
+            <p>{body}</p>
+            <ul>
+              {points.map((item) => (
+                <li>
+                  <Check size={16} />
+                  {item}
+                </li>
+              ))}
+            </ul>
+          </div>
+          <button class="shot" data-gallery={number} aria-label={t('放大查看', 'Enlarge ') + name}>
+            <img
+              width="2520"
+              height="1418"
+              loading={i ? 'lazy' : 'eager'}
+              src={
+                '/images/' +
+                (!zh && i === 3 ? 'File%20Transfer%20Logs' : screen) +
+                (zh ? '-zh' : '') +
+                '.png'
+              }
+              alt={name}
+            />
+            <span>
+              <Expand size={17} />
+            </span>
+          </button>
+        </section>
+      ))}
+      <section class="broader reveal">
+        <h2>{t('融入团队现有的工作方式', 'Works with your team’s tools')}</h2>
+        <div>
+          {more.map(([Icon, label, body]) => (
+            <article>
+              <Icon size={24} />
+              <h3>{label}</h3>
+              <p>{body}</p>
+            </article>
+          ))}
+        </div>
+      </section>
+    </div>
+  </main>
+  <script>
+    document.addEventListener('astro:page-load', () => {
+      const anchors = document.querySelectorAll<HTMLAnchorElement>('.anchorbar a');
+      if (!anchors.length) return;
+      const sections = Array.from(document.querySelectorAll<HTMLElement>('.flow'));
+      let last = -1;
+      function mark() {
+        const idx = sections.reduce(
+          (a, section, i) => (section.getBoundingClientRect().top <= innerHeight * 0.45 ? i : a),
+          0,
+        );
+        if (idx === last) return;
+        last = idx;
+        anchors.forEach((link, i) => {
+          if (i === idx) link.setAttribute('aria-current', 'location');
+          else link.removeAttribute('aria-current');
+        });
+        const link = anchors[idx];
+        const parent = link.parentElement!;
+        parent.scrollLeft =
+          link.offsetLeft - parent.offsetLeft - (parent.clientWidth - link.offsetWidth) / 2;
+      }
+      mark();
+      window.addEventListener('scroll', mark, { passive: true });
+      document.addEventListener(
+        'astro:before-swap',
+        () => window.removeEventListener('scroll', mark),
+        { once: true },
+      );
+    });
+  </script>
+</Site>
