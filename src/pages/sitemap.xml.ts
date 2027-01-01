@@ -2,7 +2,7 @@ import type { APIRoute } from 'astro';
 import { source } from '@/lib/source';
 export const prerender = true;
 export const GET: APIRoute = ({ site }) => {
-  const urls = source
+  const urls = process.env.FULL_SITE !== '1' ? ['/zh/','/en/','/zh/features/','/en/features/'] : source
     .getLanguages()
     .flatMap(({ language, pages }) => [
       ...['', 'features/', 'community/', 'changelog/', 'download/', 'deploy/'].map(

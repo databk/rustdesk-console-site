@@ -4,6 +4,7 @@ services:
       context: .
       args:
         SITE_URL: ${SITE_URL:-}
+        PUBLIC_DEMO_URL: ${PUBLIC_DEMO_URL:-}
     restart: unless-stopped
     ports:
       - "127.0.0.1:4492:4321"

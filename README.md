@@ -2,7 +2,9 @@
 
 [官网建设方案与验收清单](https://github.com/databk/rustdesk-console-site/issues/1)
 
-本仓库包含 Astro、React 和 Fumadocs 双语站点。官网与文档在构建时预渲染，根路径语言选择与文档 MCP 接口由 Node 运行。当前产品预览使用控制台截图。
+默认发布中文和英文的首页、功能页。根路径按语言偏好跳转。文档、下载、部署向导和 MCP 等路由保留在 src/extended，默认不注册。
+
+构建时可将 PUBLIC_DEMO_URL 设置为 Web 项目 dist-demo 的独立 HTTPS 根地址（不含查询参数或片段）。官网按当前语言在新标签页打开模拟环境。留空时展示产品截图导览。Docker Compose 支持同名构建参数，更改后需重新构建。
 
 ## 本地开发
 
@@ -35,7 +37,11 @@ docker compose down
 
 第一条命令启动 [本地站点](http://127.0.0.1:4492/)，第二条命令停止。容器只绑定本机回环地址，上线前需配置域名、HTTPS 和反向代理。
 
-## 文档接口
+## 扩展构建（未发布）
+
+设置环境变量 FULL_SITE=1 后运行 pnpm build 注册额外路由。首页与功能页保持首发导航。此模式使用 node tests/extended-smoke.mjs 和 node tests/extended-browser.mjs 单独验证。
+
+### 文档接口
 
 - /llms.txt 和 /llms-full.txt 提供索引及全文。
 - /zh/docs.md 和 /en/docs/deploy.md 是独立 Markdown 路径示例。HTML 地址尚未按 Accept 请求头切换格式。
@@ -48,7 +54,7 @@ docker compose down
 
 运行 `pnpm sync:releases` 通过已登录的 GitHub CLI 读取两个项目的稳定发行版、标签提交及清单。只在全部读取成功后写入 src/data/releases.json。核对差异后提交快照。普通离线构建使用已提交的快照。若协议或版本范围不兼容，向导禁用配置生成。
 
-设置 TEST_COMPOSE=1 后运行 `pnpm test:browser` 会检查实际下载的两套配置。需要 Docker Compose，测试只解析配置。
+设置 TEST_COMPOSE=1 后运行 `node tests/extended-browser.mjs` 会检查实际下载的两套配置。需要 Docker Compose，测试只解析配置。
 
 构建时设置 SITE_URL 为正式站点 HTTPS 根地址，生成 canonical、hreflang 和站点地图。未设置时 robots.txt 禁止抓取预览站。
 
