@@ -9,4 +9,4 @@ Linux Docker deployments need fixed host ports, official online images and a ded
 1. Enable in-app updates in the wizard for new deployments. The updater mounts the Docker socket and needs host container management privileges.
 2. Check that all three images use official `:latest` tags and that no other deployment uses those repositories on this host. MySQL or MariaDB requires a dedicated schema.
 3. Back up first. Review preflight results and target versions in System Update. Schedule a maintenance window because writes pause during the update.
-4. Check both versions and Devices afterwards. Before migrating an older deployment, see the [managed update guide](https://github.com/databk/rustdesk-console/blob/docs/readme-redesign/docs/system-update.md).
+4. Check both versions and Devices afterwards. Before migrating an older deployment, see the [managed update guide](https://github.com/databk/rustdesk-console/blob/main/docs/system-update.md).

@@ -20,7 +20,10 @@ export const getStaticPaths = () => ['zh', 'en'].map((lang) => ({ params: { lang
 const lang = Astro.params.lang!,
   zh = lang === 'zh';
 const t = (a: string, b: string) => (zh ? a : b);
-const title = t('功能概览', 'Features');
+const title = t(
+  '功能概览：设备管理、权限控制与网页远控',
+  'Features for Device Management, Access Control and Remote Support',
+);
 const description = t(
   '把设备、成员和访问权限放在一起管理。每次远程协助，都有明确的访问范围和可查的操作记录。',
   'Manage devices, people and access together. Define who can connect and review what happened after each session.',

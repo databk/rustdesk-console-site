@@ -1,4 +1,5 @@
 ---
+import { installGuide, license, repo } from '@/lib/project';
 import Layout from './Layout.astro';
 import {
   Globe,
@@ -22,12 +23,8 @@ const { lang, title, description, section } = Astro.props;
 const zh = lang === 'zh',
   t = (a: string, b: string) => (zh ? a : b);
 const base = '/' + lang + '/';
-const repo = 'https://github.com/databk/rustdesk-console';
 const demo = import.meta.env.PUBLIC_DEMO_URL;
-const guide =
-  'https://github.com/yardbirds0/rustdesk-console/blob/docs/readme-redesign/README' +
-  (zh ? '.zh-CN' : '') +
-  '.md#quick-start';
+const guide = installGuide(lang);
 const screens = [
   ['Dashboard', t('仪表盘', 'Dashboard')],
   ['Devices', t('设备管理', 'Devices')],
@@ -115,9 +112,7 @@ const screens = [
           'Self-hosted management for standard RustDesk clients',
         )}
       </span>
-      <a href={'https://github.com/yardbirds0/rustdesk-console/blob/docs/readme-redesign/LICENSE'}>
-        AGPL-3.0
-      </a>
+      <a href={license}>AGPL-3.0</a>
       <a href={repo}>GitHub ↗</a>
     </footer>
     <dialog id="gallery" aria-labelledby="gallery-title">
