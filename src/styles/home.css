@@ -463,6 +463,7 @@ html:not(.dark) .for-dark,
   color: var(--blue);
 }
 .graph svg {
+  overflow: hidden;
   width: 100%;
   height: 155px;
   margin-top: 10px;

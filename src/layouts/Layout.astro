@@ -4,27 +4,58 @@ import { ClientRouter } from 'astro:transitions';
 const { lang, title, description = title } = Astro.props;
 const path = Astro.url.pathname.replace(/\/?$/, '/');
 const canonical = Astro.site ? new URL(path, Astro.site) : undefined;
+const locale = lang === 'zh' ? 'zh-CN' : 'en';
+const pageTitle = title + ' · RustDesk Console';
+const preview =
+  canonical &&
+  new URL(
+    '/images/' +
+      (path.endsWith('/features/') ? 'Devices' : 'Dashboard') +
+      (lang === 'zh' ? '-zh' : '') +
+      '.png',
+    canonical,
+  );
+const metadata = canonical && {
+  '@context': 'https://schema.org',
+  '@type': 'WebPage',
+  name: pageTitle,
+  url: canonical.href,
+  inLanguage: locale,
+  description,
+  isPartOf: { '@type': 'WebSite', name: 'RustDesk Console', url: canonical.origin + '/' },
+};
 ---
 
 <!doctype html>
-<html lang={lang === 'zh' ? 'zh-CN' : 'en'}>
+<html lang={locale}>
   <head>
-    <meta charset="utf-8" /><link rel="icon" type="image/svg+xml" href="/mark.svg"/>
+    <meta charset="utf-8" />
+    <link rel="icon" type="image/svg+xml" href="/mark.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{title} · RustDesk Console</title>
+    <title>{pageTitle}</title>
     <meta name="description" content={description} />
-    <meta property="og:title" content={title} />
+    <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="RustDesk Console" />
+    <meta property="og:locale" content={lang === 'zh' ? 'zh_CN' : 'en_US'} />
+    <meta property="og:locale:alternate" content={lang === 'zh' ? 'en_US' : 'zh_CN'} />
+    {!canonical && <meta name="robots" content="noindex" />}
     {canonical && (
       <>
         <link rel="canonical" href={canonical} />
         <meta property="og:url" content={canonical.href} />
-        <meta
-          property="og:image"
-          content={
-            new URL('/images/Dashboard' + (lang === 'zh' ? '-zh' : '') + '.png', canonical).href
-          }
+        <meta property="og:image" content={preview?.href} />
+        <meta name="twitter:card" content="summary_large_image" />
+        <link
+          rel="alternate"
+          hreflang="x-default"
+          href={new URL(path.replace(/^\/(zh|en)\//, '/en/'), canonical)}
+        />
+        <script
+          is:inline
+          type="application/ld+json"
+          set:html={JSON.stringify(metadata).replaceAll('<', '\\u003c')}
         />
         {['zh', 'en'].map((locale) => (
           <link

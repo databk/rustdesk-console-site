@@ -36,8 +36,20 @@ try {
         );
         assert.equal(await page.locator('.pages a').count(), 2);
         if (!route) {
-          await page.locator('[data-range="1"]').click();
-          assert.equal(await page.locator('[data-range="1"]').getAttribute('aria-pressed'), 'true');
+          for (const range of [1, 2, 0]) {
+            const button = page.locator('[data-range="' + range + '"]');
+            await button.click();
+            assert.equal(await button.getAttribute('aria-pressed'), 'true');
+            const bounds = await page.locator('.curve.chosen path[stroke]').evaluate((el) => {
+              const { y, height } = el.getBBox();
+              const view = el.ownerSVGElement.viewBox.baseVal;
+              return { top: y - view.y, bottom: view.y + view.height - y - height };
+            });
+            assert.ok(
+              bounds.top >= 4 && bounds.bottom >= 4,
+              name + ' range ' + range + ' ' + JSON.stringify(bounds),
+            );
+          }
           await page.locator('.appbar [data-gallery]').click();
         } else {
           await page.locator('.shot').first().click();
